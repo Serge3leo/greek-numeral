@@ -27,6 +27,7 @@ jobs:
 
       - name: Lint with ruff & yamllint
         run: |
+          uv add --dev ruff yamllint
           uv run --group dev yamllint .github .pre-commit-config.yaml
           uv run --group dev ruff check .
           uv run --group dev ruff format --check .
