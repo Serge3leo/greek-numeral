@@ -15,7 +15,7 @@
 >>> print(grc.classic())
 \overset{\text{ιθ}}{\mathrm{Μ}}\overline{\text{͵αψια}}
 >>> print(grc.classic("mathml"))
-<math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover>͵α︦ψ︦ι︦α
+<math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover>͵α︦ψ︦ι︦α</math>
 >>> print(grc.classic("unicode"))
 ιθΜ͵α︦ψ︦ι︦α
 

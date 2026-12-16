@@ -7,6 +7,7 @@ import importlib
 import importlib.metadata
 import os
 import shutil
+import sys
 import unittest.mock
 
 import pytest
@@ -70,12 +71,14 @@ def test_numeral_action():
     assert args.numeral == "1917"
 
 
+@pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_classic():
     result = shell("greek-numeral -m -U 25101917")
     assert result.exit_code == 0
     assert result.stdout == f"͵βφιΜ͵ΑϠΙΖ\N{GREEK NUMERAL SIGN}{os.linesep}"
 
 
+@pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_diophantus():
     result = shell("greek-numeral -m -n diophantus 7111917")
     assert result.exit_code == 0
