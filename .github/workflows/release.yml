@@ -18,10 +18,9 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@v8.2.0
+      - uses: astral-sh/setup-uv@v8
       - run: uv build
       - name: Generate publish attestations
-        # v0.0.8
-        uses: astral-sh/attest-action@feb3cb0c981e24ce823147a4d0027be06c8276d5
+        uses: astral-sh/attest-action@v0.0.8
       - run: uv publish --index testpypi
 ...
