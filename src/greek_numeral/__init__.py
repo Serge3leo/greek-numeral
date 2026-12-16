@@ -233,6 +233,7 @@ class GreekEncoder:
                     + self.myriad[0]
                     + "--></mover>"
                     + result
+                    + "</math>"
                 )
             else:
                 result = self.value[1] + self.myriad[0] + result
@@ -245,6 +246,7 @@ class GreekEncoder:
         "<math><mover><mn>" + myriad_mathml + "</mn><mn>",
         "</mn><!--",
         "--></mover>",
+        "</math>",
     }
 
 
