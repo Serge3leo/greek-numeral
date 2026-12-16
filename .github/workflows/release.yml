@@ -21,6 +21,7 @@ jobs:
       - uses: astral-sh/setup-uv@v8.2.0
       - run: uv build
       - name: Generate publish attestations
-        uses: astral-sh/attest-action@feb3cb0c981e24ce823147a4d0027be06c8276d5  # v0.0.8
-      - run: uv publish
+        # v0.0.8
+        uses: astral-sh/attest-action@feb3cb0c981e24ce823147a4d0027be06c8276d5
+      - run: uv publish --index testpypi
 ...

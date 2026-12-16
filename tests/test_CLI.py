@@ -1,9 +1,7 @@
-# vim:set sw=4 ts=8 et fileencoding=utf8::Кодировка:UTF-8[АБЁЪЯабёъя]
+# vim:set sw=4 ts=8 et fileencoding=utf8:
 # SPDX-License-Identifier: BSD-2-Clause
-# SPDX-FileCopyrightText: 2026 Сергей Леонтьев (leo@sai.msu.ru)
-"""TODO:XXX
-
-"""
+# SPDX-FileCopyrightText: 2026 Serguei E. Leontiev (leo@sai.msu.ru)
+"""TODO:XXX"""
 
 import importlib
 import importlib.metadata
@@ -11,16 +9,18 @@ import os
 import shutil
 import unittest.mock
 
-from cli_test_helpers import ArgvContext, shell
 import pytest
+from cli_test_helpers import ArgvContext, shell
 
 import greek_numeral.cli
+
 
 def test_main_module():
     """
     Exercise (most of) the code in the ``__main__`` module.
     """
     importlib.import_module("greek_numeral.__main__")
+
 
 def test_runas_module():
     """
@@ -29,11 +29,13 @@ def test_runas_module():
     result = shell("python -m greek_numeral --help")
     assert result.exit_code == 0
 
+
 def test_entrypoint():
     """
     Is entrypoint script installed? (pyproject.toml)
     """
     assert shutil.which("greek-numeral")
+
 
 @unittest.mock.patch("greek_numeral.cli.dispatch")
 def test_usage(mock_dispatch):
@@ -48,6 +50,7 @@ def test_usage(mock_dispatch):
     assert result.exit_code != 0
     assert "usage:" in result.stderr
 
+
 def test_version():
     """
     Does --version display information as expected?
@@ -57,6 +60,7 @@ def test_version():
     assert result.exit_code == 0
     assert result.stdout == f"{expected_version}{os.linesep}"
 
+
 def test_numeral_action():
     """
     Is numeral argument available?
@@ -65,15 +69,18 @@ def test_numeral_action():
         args = greek_numeral.cli.parse_arguments()
     assert args.numeral == "1917"
 
+
 def test_classic():
     result = shell("greek-numeral -m -U 25101917")
     assert result.exit_code == 0
-    assert result.stdout == f"͵βφιΜ͵ΑϠΙΖ\N{Greek numeral sign}{os.linesep}"
+    assert result.stdout == f"͵βφιΜ͵ΑϠΙΖ\N{GREEK NUMERAL SIGN}{os.linesep}"
+
 
 def test_diophantus():
     result = shell("greek-numeral -m -n diophantus 7111917")
     assert result.exit_code == 0
-    assert result.stdout == f"ψια.͵αϡιζ\N{Greek numeral sign}{os.linesep}"
+    assert result.stdout == f"ψια.͵αϡιζ\N{GREEK NUMERAL SIGN}{os.linesep}"
+
 
 def test_decoder():
     result = shell("greek-numeral -d μβ")

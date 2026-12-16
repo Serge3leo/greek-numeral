@@ -1,9 +1,7 @@
-#!/usr/bin/env python3
-# vim:set sw=4 ts=8 et fileencoding=utf8::Кодировка:UTF-8[АБЁЪЯабёъя]
+# vim:set sw=4 ts=8 et:
 # SPDX-License-Identifier: BSD-2-Clause
-# SPDX-FileCopyrightText: 2026 Сергей Леонтьев (leo@sai.msu.ru)
+# SPDX-FileCopyrightText: 2026 Serguei E. Leontiev (leo@sai.msu.ru)
 
-import pytest
 
 def pytest_addoption(parser):
     parser.addoption("--bijection", type=int, default=-41)
