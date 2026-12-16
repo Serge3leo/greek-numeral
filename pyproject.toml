@@ -1,0 +1,51 @@
+[project]
+name = "greek-numeral"
+version = "0.1.0"
+description = "Converting standard Arabic numerals to Greek numerals (or vice versa)"
+readme = "README.md"
+authors = [
+    { name = "Serguei E. Leontiev", email = "leo@sai.msu.ru" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+greek-numeral = "greek_numeral.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+namespace   = true
+source-include = ["LICENSE", "README.*.md", "tests/**"]
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "cli-test-helpers>=4.2.0",
+    "coverage>=7.18.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+addopts = [
+    #TDOD: "--doctest-modules",
+    "--doctest-glob=README*.md",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.coverage.run]
+source = ["greek_numeral"]
+parallel = true
+# COVERAGE_PROCESS_START=pyproject.toml uv run coverage run -m pytest
+# uv run coverage combine

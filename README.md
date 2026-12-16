@@ -1,0 +1,55 @@
+**Languages:** [English](README.md) | [Русский](README.ru.md)
+
+# Converting standard Arabic numerals to Greek numerals (or vice versa)
+
+Outputs Greek numerals in several formats: LaTeX, MathML
+(for the classical myriad notation), or Unicode (for flat
+myriad notation). Diophantine notation for numbers
+of arbitrary size is also supported.
+
+# Using the greek_numeral module
+## Direct conversion
+```
+>>> import greek_numeral
+>>> grc = greek_numeral.Encoder(191711)
+>>> print(grc.classic())
+\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\text{͵αψια}}
+>>> print(grc.classic("mathml"))
+<math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover>͵α︦ψ︦ι︦α
+>>> print(grc.classic("unicode"))
+ιθΜ͵α︦ψ︦ι︦α
+
+```
+
+LaTeX output looks like:
+$\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\text{͵αψια}}$
+
+## Inverse conversion
+```
+>>> print(greek_numeral.Decoder("μβ").value)
+42
+
+```
+
+# Using the command line
+## Direct conversion
+```
+$ greek-numeral 191711
+ιθΜ͵α︦ψ︦ι︦α
+```
+
+## Inverse conversion
+```
+$ greek-numeral -d "μβ"
+42
+```
+
+# Contributing
+Issues or PRs are accepted and welcome.
+
+# Disclaimer
+Sorry for my best English.  Alas, this file is actually a yandex translation of
+[README.ru.md](README.ru.md) with minimal editorial changes.
+
+# License
+[BSD-2-Clause © 2026 Сергей Леонтьев (leo@sai.msu.ru).](LICENSE)

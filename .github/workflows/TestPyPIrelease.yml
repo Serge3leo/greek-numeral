@@ -1,0 +1,26 @@
+---
+# vim:set sw=2 ts=8 et fileencoding=utf8:
+# SPDX-License-Identifier: BSD-2-Clause
+# SPDX-FileCopyrightText: 2026 Serguei E. Leontiev (leo@sai.msu.ru)
+#
+name: Publish to TestPyPI
+
+on:  # yamllint disable-line rule:truthy
+  release:
+    types: [published]
+
+jobs:
+  pypi-publish:
+    name: Upload release to TestPyPI
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.2.0
+      - run: uv build
+      - name: Generate publish attestations
+        uses: astral-sh/attest-action@feb3cb0c981e24ce823147a4d0027be06c8276d5  # v0.0.8
+      - run: uv publish
+...
