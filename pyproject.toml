@@ -46,6 +46,7 @@ build-backend = "uv_build"
 dev = [
     "cli-test-helpers>=4.2.0",
     "coverage>=7.18.0",
+    "nbmake>=1.5.5",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
@@ -63,8 +64,17 @@ parallel = true
 
 [tool.pytest.ini_options]
 addopts = [
-    #TDOD: "--doctest-modules",
+    "--doctest-modules",
     "--doctest-glob=README*.md",
+    "--nbmake",
+    "--ignore=docs/Lua_Greek_numeral.ru.ipynb",
+    "--ignore=docs/Wikipedia_Template-Greek_numeral.ipynb",
+    "--ignore=docs/Wikipedia_Template-Greek_numeral.ru.ipynb",
+]
+testpaths = [
+    "README*.md",
+    "tests",
+    "docs",
 ]
 
 [tool.ruff.lint]

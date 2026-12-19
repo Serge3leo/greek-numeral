@@ -4,19 +4,19 @@
 
 Outputs Greek numerals in several formats: LaTeX, MathML
 (for the classical myriad notation), or Unicode (for flat
-myriad notation). Diophantine notation for numbers
-of arbitrary size is also supported.
+myriad notation).  Diophantine notation is supported for numbers
+of arbitrary size.
 
 # Using the greek_numeral module
 ## Direct conversion
 ```
 >>> import greek_numeral
 >>> grc = greek_numeral.Encoder(191711)
->>> print(grc.classic())
+>>> print(grc.myriad())
 \overset{\text{ιθ}}{\mathrm{Μ}}\overline{\text{͵αψια}}
->>> print(grc.classic("mathml"))
+>>> print(grc.myriad("mathml"))
 <math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover>͵α︦ψ︦ι︦α</math>
->>> print(grc.classic("unicode"))
+>>> print(grc.myriad("unicode"))
 ιθΜ͵α︦ψ︦ι︦α
 
 ```

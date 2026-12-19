@@ -27,8 +27,8 @@ def parse_arguments():
     parser.add_argument(
         "-n",
         "--notation",
-        default="classic",
-        choices=["classic", "diophantus"],
+        default="myriad",
+        choices=["myriad", "diophantus"],
         help="Numeral notation",
     )
     parser.add_argument(
@@ -70,8 +70,10 @@ def dispatch(args):
             "modern": args.modern,
             "uppercase": args.uppercase,
         }
-        if args.notation == "classic":
-            print(GreekEncoder(int(args.numeral), use=args.use).classic(**kwargs))
+        if args.notation == "myriad":
+            print(GreekEncoder(int(args.numeral), use=args.use).myriad(**kwargs))
+        elif args.notation == "simple":
+            print(GreekEncoder(int(args.numeral), use=args.use).simple(**kwargs))
         else:
             print(GreekEncoder(int(args.numeral), use=args.use).diophantus(**kwargs))
     else:

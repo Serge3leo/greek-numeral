@@ -9,7 +9,7 @@ from greek_numeral import *
 def _assert_example(eg, en, check="arabic", diophantus=False, **kwargs):
     n = GreekDecoder(eg).value
     enc = GreekEncoder(n, use=kwargs.pop("use", None))
-    g = enc.classic(**kwargs) if not diophantus else enc.diophantus(**kwargs)
+    g = enc.myriad(**kwargs) if not diophantus else enc.diophantus(**kwargs)
     print(f"{eg=} {en=} {n=} {g=} {(en==n)=} {(eg==g)=}")
     if check == "greek":
         assert eg == g, f"{eg=} {en=} {n=} {g=} {(en==n)=} {(eg==g)=}"
