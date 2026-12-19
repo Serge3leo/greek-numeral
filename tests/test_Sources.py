@@ -8,7 +8,7 @@ from greek_numeral import *
 
 def _assert_source(en, diophantus=False, **kwargs):
     enc = GreekEncoder(en, use=kwargs.pop("use", None))
-    g = enc.classic(**kwargs) if not diophantus else enc.diophantus(**kwargs)
+    g = enc.myriad(**kwargs) if not diophantus else enc.diophantus(**kwargs)
     n = GreekDecoder(g).value
     print(f"{en=:_} {g=} {n=:_} {(en==n)=}")
     assert en == n, f"{en=} {g=} {n=} {(en==n)=}"

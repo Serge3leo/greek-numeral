@@ -41,7 +41,7 @@ def test_random_bijection(bijection, bijection_high):
                     g = GreekEncoder(i).diophantus(**kwargs)
                     o = GreekDecoder(g).value
                     assert i == o, f"{i=} {g=} {o=}, {kwargs=}"
-                    g = GreekEncoder(i).classic(**kwargs)
+                    g = GreekEncoder(i).myriad(**kwargs)
                     o = GreekDecoder(g).value
                     assert i == o, f"{i=} {g=} {o=}, {kwargs=}"
 
@@ -50,17 +50,15 @@ def test_one_digit_bijection():
     for p in range(8):
         for d in range(1, 10):
             i = d * 10**p
-            assert GreekDecoder(GreekEncoder(i).classic(uppercase=True)).value == i, (
+            assert GreekDecoder(GreekEncoder(i).myriad(uppercase=True)).value == i, (
                 f"{i=}"
             )
-            assert GreekDecoder(GreekEncoder(i).classic()).value == i, f"{i=}"
-            assert GreekDecoder(GreekEncoder(i).classic("unicode")).value == i, f"{i=}"
+            assert GreekDecoder(GreekEncoder(i).myriad()).value == i, f"{i=}"
+            assert GreekDecoder(GreekEncoder(i).myriad("unicode")).value == i, f"{i=}"
             assert (
-                GreekDecoder(GreekEncoder(i).classic("unicode", modern=True)).value == i
+                GreekDecoder(GreekEncoder(i).myriad("unicode", modern=True)).value == i
             ), f"{i=}"
-            assert GreekDecoder(GreekEncoder(i).classic(modern=True)).value == i, (
-                f"{i=}"
-            )
+            assert GreekDecoder(GreekEncoder(i).myriad(modern=True)).value == i, f"{i=}"
 
 
 @pytest.mark.xfail
@@ -70,21 +68,19 @@ def test_use_bijection():
             i = d * 10**p
             for u in "ϚM":
                 assert (
-                    GreekDecoder(GreekEncoder(i, use=u).classic(uppercase=True)).value
+                    GreekDecoder(GreekEncoder(i, use=u).myriad(uppercase=True)).value
                     == i
                 ), f"{i=}"
-                assert GreekDecoder(GreekEncoder(i, use=u).classic()).value == i, (
-                    f"{i=}"
-                )
+                assert GreekDecoder(GreekEncoder(i, use=u).myriad()).value == i, f"{i=}"
                 assert (
-                    GreekDecoder(GreekEncoder(i, use=u).classic("unicode")).value == i
+                    GreekDecoder(GreekEncoder(i, use=u).myriad("unicode")).value == i
                 ), f"{i=}"
                 assert (
                     GreekDecoder(
-                        GreekEncoder(i, use=u).classic("unicode", modern=True)
+                        GreekEncoder(i, use=u).myriad("unicode", modern=True)
                     ).value
                     == i
                 ), f"{i=}"
                 assert (
-                    GreekDecoder(GreekEncoder(i, use=u).classic(modern=True)).value == i
+                    GreekDecoder(GreekEncoder(i, use=u).myriad(modern=True)).value == i
                 ), f"{i=}"

@@ -63,7 +63,7 @@ parallel = true
 
 [tool.pytest.ini_options]
 addopts = [
-    #TDOD: "--doctest-modules",
+    "--doctest-modules",
     "--doctest-glob=README*.md",
 ]
 

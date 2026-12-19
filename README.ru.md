@@ -4,19 +4,19 @@
 
 Выдаёт греческие числа в нескольких форматах: LaTeX, MathML
 (для классической мириада нотации) или Unicode (для плоской
-мириада нотации). Так же поддерживается нотация Диофанта для
-чисел произвольного размера.
+мириада нотации). Для чисел произвольного размера поддерживается
+нотация Диофанта.
 
 # Использование модуля greek_numeral
 ## Прямое преобразование
 ```
 >>> import greek_numeral
 >>> grc = greek_numeral.Encoder(191711)
->>> print(grc.classic())
+>>> print(grc.myriad())
 \overset{\text{ιθ}}{\mathrm{Μ}}\overline{\text{͵αψια}}
->>> print(grc.classic("mathml"))
+>>> print(grc.myriad("mathml"))
 <math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover>͵α︦ψ︦ι︦α</math>
->>> print(grc.classic("unicode"))
+>>> print(grc.myriad("unicode"))
 ιθΜ͵α︦ψ︦ι︦α
 
 ```
