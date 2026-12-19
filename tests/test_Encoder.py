@@ -17,7 +17,8 @@ def test_10k_to_greek():
     assert (
         GreekEncoder(0)._10k_to_greek(6000)  # FIXME: когда определимся
         == "\N{GREEK LOWER NUMERAL SIGN}\N{GREEK SMALL LETTER DIGAMMA}"
-        or GreekEncoder(0)._10k_to_greek(6000) == "\N{GREEK LOWER NUMERAL SIGN}Ϛ"
+        or GreekEncoder(0)._10k_to_greek(6000)
+        == "\N{GREEK LOWER NUMERAL SIGN}\N{GREEK SMALL LETTER STIGMA}"
     )
     assert GreekEncoder(0)._10k_to_greek(708) == "ψη"
     assert GreekEncoder(0)._10k_to_greek(90) == "ϟ"
@@ -51,9 +52,9 @@ def test_use():
 
     assert (
         GreekEncoder(1234_5678).myriad("unicode")
-        == "͵αςλδ\N{GREEK CAPITAL LETTER MU}͵ϵ︦χ︦ο︦η"
+        == "͵ασλδ\N{GREEK CAPITAL LETTER MU}͵ε︦χ︦ο︦η"
     )
-    assert GreekEncoder(1234_5678_9012).diophantus("unicode") == "͵α︦ς︦λ︦δ.͵ϵ︦χ︦ο︦η.͵θ︦ι︦β"
+    assert GreekEncoder(1234_5678_9012).diophantus("unicode") == "͵α︦σ︦λ︦δ.͵ε︦χ︦ο︦η.͵θ︦ι︦β"
 
 
 def test_complex():
@@ -83,6 +84,6 @@ def test_complex():
 
     assert (
         GreekEncoder(1234_5678).myriad("unicode")
-        == "͵αςλδ\N{GREEK CAPITAL LETTER MU}͵ϵ︦χ︦ο︦η"
+        == "͵ασλδ\N{GREEK CAPITAL LETTER MU}͵ε︦χ︦ο︦η"
     )
-    assert GreekEncoder(1234_5678_9012).diophantus("unicode") == "͵α︦ς︦λ︦δ.͵ϵ︦χ︦ο︦η.͵θ︦ι︦β"
+    assert GreekEncoder(1234_5678_9012).diophantus("unicode") == "͵α︦σ︦λ︦δ.͵ε︦χ︦ο︦η.͵θ︦ι︦β"
