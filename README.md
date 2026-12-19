@@ -15,7 +15,7 @@ of arbitrary size.
 >>> print(grc.myriad())
 \overset{\text{ιθ}}{\mathrm{Μ}}\overline{\text{͵αψια}}
 >>> print(grc.myriad("mathml"))
-<math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover>͵α︦ψ︦ι︦α</math>
+<math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover><mn>͵α︦ψ︦ι︦α</mn></math>
 >>> print(grc.myriad("unicode"))
 ιθΜ͵α︦ψ︦ι︦α
 

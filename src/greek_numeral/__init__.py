@@ -96,11 +96,8 @@ class GreekEncoder:
             ("β",),
             ("γ",),
             ("δ",),
-            ("\N{GREEK LUNATE EPSILON SYMBOL}", "\N{GREEK SMALL LETTER EPSILON}"),
-            (
-                "\N{GREEK SMALL LETTER DIGAMMA}",
-                "ϛ",
-            ),  # TODO: неясно, Википедии (вероятно шаблоны) предпочитает стигму
+            ("\N{GREEK SMALL LETTER EPSILON}", "\N{GREEK LUNATE EPSILON SYMBOL}"),
+            ("\N{GREEK SMALL LETTER STIGMA}", "\N{GREEK SMALL LETTER DIGAMMA}"),
             ("ζ",),
             ("η",),
             ("θ",),
@@ -120,7 +117,7 @@ class GreekEncoder:
         (
             ("",),
             ("ρ",),
-            ("ς", "σ"),
+            ("σ", "\N{GREEK SMALL LETTER FINAL SIGMA}"),
             ("τ",),
             ("\N{GREEK SMALL LETTER UPSILON}",),
             ("φ",),
@@ -218,6 +215,22 @@ class GreekEncoder:
 
         use: str, optional
             Alternative set of Greek digits, keraias, myriad for conversion.
+
+        Heiberg in Almagest use "εϟ" for digits 5 and 90 (default):
+        >>> GreekEncoder(195).myriad('unicode', implicit=True)
+        'ρϟε'
+
+        But Smyth in "A Greek Grammar For Colleges" use "ϵϙ" for this digits:
+        >>> GreekEncoder(195, use="ϵϙ").myriad('unicode', implicit=True)
+        'ρϙϵ'
+
+        Heiberg & Smyth use "ϛσ" for digits 6 and 200 (default):
+        >>> GreekEncoder(266).myriad('unicode', implicit=True)
+        'σξϛ'
+
+        But others may use "ϝς" for this digits:
+        >>> GreekEncoder(266, use="ϝς").myriad('unicode', implicit=True)
+        'ςξϝ'
         """
         number = int(number)
         if use:
@@ -231,7 +244,7 @@ class GreekEncoder:
         """Diophantus’s notation for numbers of arbitrary size.
 
         >>> GreekEncoder(587_571_750_269).diophantus('unicode', implicit=True)
-        '͵ϵωοϵ.͵ζροϵ.ςξθ'
+        '͵εωοε.͵ζροε.σξθ'
         >>> GreekEncoder(10**12+1).diophantus('unicode', implicit=True)
         'α...α'
         """
@@ -317,35 +330,47 @@ class GreekEncoder:
                     + self._value[1]
                     + "</mn><!--"
                     + self.myriads[0]
-                    + "--></mover>"
+                    + "--></mover><mn>"
                     + result
-                    + "</math>"
+                    + "</mn></math>"
                 )
             else:
                 result = self._value[1] + self.myriads[0] + result
         return result
 
+    _encoder_commands |= {
+        r"\overset{",
+        r"\text{",
+        r"\mathrm{",
+        "<math><mover><mn>" + _myriad_mathml + "</mn><mn>",
+        "</mn><!--",
+        "--></mover><mn>",
+        "</mn></math>",
+    }
+
     def simple(self, *args, **kwargs):
         """Simple notation.
 
         Examples of numerals from various textbooks on the Ancient Greek
-        language:
-        >>> GreekEncoder(10_000).simple('unicode', implicit=True)  # doctest: +SKIP
-        '͵ι'
-        >>> GreekEncoder(20_000).simple('unicode', implicit=True)  # doctest: +SKIP
-        '͵κ'
-        >>> GreekEncoder(50_000).simple('unicode', implicit=True)  # doctest: +SKIP
-        '͵ν'
-        >>> GreekEncoder(100_000).simple('unicode', implicit=True)  # doctest: +SKIP
-        '͵ρ'
+        language (use ",'" as lower keraia and keraia):
+        >>> GreekEncoder(2_000, use=",'").simple('unicode', modern=True)
+        ",β'"
+        >>> GreekEncoder(10_000, use=",'").simple('unicode', modern=True)  # doctest: +SKIP
+        ",ι'"
+        >>> GreekEncoder(20_000, use=",'").simple('unicode', modern=True)  # doctest: +SKIP
+        ",κ'"
+        >>> GreekEncoder(50_000, use=",'").simple('unicode', modern=True)  # doctest: +SKIP
+        ",ν'"
+        >>> GreekEncoder(100_000, use=",'").simple('unicode', modern=True)  # doctest: +SKIP
+        ",ρ'"
 
         Typically used for numbers not exceeding:
-        >>> GreekEncoder(9_999).simple('unicode', implicit=True)
-        '͵θϡϟθ'
+        >>> GreekEncoder(9_999, use=",'").simple("unicode", modern=True)
+        ",θϡϟθ'"
 
         Theoretical maximum:
         >>> GreekEncoder(999_999).simple('unicode', implicit=True)  # doctest: +SKIP
-        '͵ϡ͵ϟ͵θϡϟθ'
+        ",ϡ͵ϟ͵θϡϟθ'"
 
         >>> GreekEncoder(1_000_000).simple('unicode', implicit=True)
         Traceback (most recent call last):
@@ -358,16 +383,6 @@ class GreekEncoder:
                 "argument too large, greater 999_999: {len(self._value)=}"
             )
         return self.myriad(*args, **kwargs)  # TODO
-
-    _encoder_commands |= {
-        r"\overset{",
-        r"\text{",
-        r"\mathrm{",
-        "<math><mover><mn>" + _myriad_mathml + "</mn><mn>",
-        "</mn><!--",
-        "--></mover>",
-        "</math>",
-    }
 
 
 Encoder = GreekEncoder  # Сокращение для greek_numeral.Encoder

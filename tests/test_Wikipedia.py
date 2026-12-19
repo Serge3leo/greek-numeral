@@ -19,6 +19,27 @@ def _assert_example(eg, en, check="arabic", diophantus=False, **kwargs):
         )  # pragma: no cover
 
 
+def test_Heiberg_Almagest():
+    """Проверка символов по умолчанию на совпадение с Almagest by Heiberg и
+    переводом Веселовского
+    """
+    tds = {c[0] for v in GreekEncoder.digits[:3] for c in v if len(c) > 1}
+    assert len(tds) == 5
+    for g, a, hsrc, vsrc in (
+        ("ϟε", 95, "Α'.ια' p.56", "I.11 стр. 24"),
+        ("ϟϛ", 96, "Α'.ια' p.56", "I.11 стр. 24"),
+        ("σκβ", 222, "Β'.ϛ'.γ' p.105", "II.6.3 стр. 40"),
+        ("σϟη", 298, "Β'.ϛ'.ϛ' p.107", "II.6.6 стр. 41"),
+        ("σοϛ", 276, "Γ'.ϛ' p.253", "III.6 стр. 98 -> 99"),
+        ("σνε", 255, "Γ'.ϛ' p.253", "III.6 стр. 98 -> 99"),
+        (",εϡκγ", 5923, "Δ'.β' p.272", "IV.2 стр. 105"),
+        (",βϡϟθ", 2999, "Ϛ'.ζ' p.508", "VI.7 стр. 193"),
+    ):
+        tds -= set(g)
+        _assert_example(g, a, "greek", fmt="unicode", use=",", implicit=True)
+    assert len(tds) == 0
+
+
 def test_ru_wikipedia():
     """https://ru.wikipedia.org/wiki/Греческая_система_счисления
     воскресенье, 13 декабря 2026 г. 22:17:16 (MSK)"""

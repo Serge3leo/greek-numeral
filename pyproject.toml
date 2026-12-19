@@ -73,8 +73,9 @@ addopts = [
 ]
 testpaths = [
     "README*.md",
-    "tests",
     "docs",
+    "src",
+    "tests",
 ]
 
 [tool.ruff.lint]
