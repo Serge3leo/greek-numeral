@@ -43,7 +43,7 @@ def test_simple():
         ("ς\N{GREEK CAPITAL LETTER MU}", 200_0000, "myriad"),
     ]:
         if _n != "diophantus":
-            _assert_decoder(_s, _v, _n, notation="classic")
+            _assert_decoder(_s, _v, _n, notation="myriad")
         if _n != "myriad":
             _assert_decoder(_s, _v, _n, notation="diophantus")
         _assert_decoder(_s, _v, _n, notation="any")
