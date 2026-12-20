@@ -14,7 +14,7 @@ of arbitrary size.
 >>> import greek_numeral
 >>> grc = greek_numeral.Encoder(191711)
 >>> print(grc.myriad())
-\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\text{͵αψια}\vphantom{Z}}
+\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\mathstrut\text{͵αψια}}
 >>> print(grc.myriad("mathml"))
 <math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover><mn>͵α︦ψ︦ι︦α</mn></math>
 >>> print(grc.myriad("unicode"))
@@ -23,7 +23,7 @@ of arbitrary size.
 ```
 
 LaTeX output looks like:
-$\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\text{͵αψια}\vphantom{Z}}$
+$\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\mathstrut\text{͵αψια}}$
 
 ## Inverse conversion
 ```
