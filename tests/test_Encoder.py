@@ -30,13 +30,13 @@ def test_use():
         GreekEncoder(10800).myriad()
         == r"\overset{\text{α}}{\mathrm{"
         + GreekEncoder.myriads[0]
-        + r"}}\overline{\text{ω}}"
+        + r"}}\overline{\text{ω}\vphantom{Z}}"
     )
     assert (
         GreekEncoder(10800).myriad(uppercase=True)
         == r"\overset{\text{α}}{\mathrm{"
         + GreekEncoder.myriads[0]
-        + r"}}\overline{\text{Ω}}"
+        + r"}}\overline{\text{Ω}\vphantom{Z}}"
     )
     assert GreekEncoder(10800).myriad("unicode") == "α\N{GREEK CAPITAL LETTER MU}ω̅"
     assert (
@@ -44,8 +44,11 @@ def test_use():
         == "α\N{GREEK CAPITAL LETTER MU}Ω̅"
     )
 
-    assert GreekEncoder(1917).myriad() == r"\overline{\text{͵αϡιζ}}"
-    assert GreekEncoder(1917).myriad(uppercase=True) == r"\overline{\text{͵ΑϠΙΖ}}"
+    assert GreekEncoder(1917).myriad() == r"\overline{\text{͵αϡιζ}\vphantom{Z}}"
+    assert (
+        GreekEncoder(1917).myriad(uppercase=True)
+        == r"\overline{\text{͵ΑϠΙΖ}\vphantom{Z}}"
+    )
     assert GreekEncoder(1917).myriad("unicode") == "͵α︦ϡ︦ι︦ζ"
     assert GreekEncoder(1917).myriad("unicode", uppercase=True) == "͵Α︦Ϡ︦Ι︦Ζ"
     assert GreekEncoder(1917).myriad("unicode", implicit=True) == "͵αϡιζ"
@@ -62,13 +65,13 @@ def test_complex():
         GreekEncoder(10800).myriad()
         == r"\overset{\text{α}}{\mathrm{"
         + GreekEncoder.myriads[0]
-        + r"}}\overline{\text{ω}}"
+        + r"}}\overline{\text{ω}\vphantom{Z}}"
     )
     assert (
         GreekEncoder(10800).myriad(uppercase=True)
         == r"\overset{\text{α}}{\mathrm{"
         + GreekEncoder.myriads[0]
-        + r"}}\overline{\text{Ω}}"
+        + r"}}\overline{\text{Ω}\vphantom{Z}}"
     )
     assert GreekEncoder(10800).myriad("unicode") == "α\N{GREEK CAPITAL LETTER MU}ω̅"
     assert (
@@ -76,8 +79,11 @@ def test_complex():
         == "α\N{GREEK CAPITAL LETTER MU}Ω̅"
     )
 
-    assert GreekEncoder(1917).myriad() == r"\overline{\text{͵αϡιζ}}"
-    assert GreekEncoder(1917).myriad(uppercase=True) == r"\overline{\text{͵ΑϠΙΖ}}"
+    assert GreekEncoder(1917).myriad() == r"\overline{\text{͵αϡιζ}\vphantom{Z}}"
+    assert (
+        GreekEncoder(1917).myriad(uppercase=True)
+        == r"\overline{\text{͵ΑϠΙΖ}\vphantom{Z}}"
+    )
     assert GreekEncoder(1917).myriad("unicode") == "͵α︦ϡ︦ι︦ζ"
     assert GreekEncoder(1917).myriad("unicode", uppercase=True) == "͵Α︦Ϡ︦Ι︦Ζ"
     assert GreekEncoder(1917).myriad("unicode", implicit=True) == "͵αϡιζ"
