@@ -1,5 +1,6 @@
 **Переводы:** [English](README.md) | [Русский](README.ru.md)
 
+[![CI tests](https://github.com/Serge3leo/greek-numeral/actions/workflows/uv.yml/badge.svg)](https://github.com/Serge3leo/greek-numeral/actions/workflows/uv.yml)
 # Преобразование стандартных арабских чисел в греческие (или наоборот)
 
 Выдаёт греческие числа в нескольких форматах: LaTeX, MathML
