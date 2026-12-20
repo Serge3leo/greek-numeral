@@ -1,6 +1,6 @@
 [project]
 name = "greek-numeral"
-version = "0.3.1"
+version = "0.3.2"
 description = "Converting standard Arabic numerals to Greek numerals (or vice versa)"
 readme = "README.md"
 authors = [
@@ -25,6 +25,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Topic :: Text Processing :: Markup :: HTML",
+    "Topic :: Text Processing :: Markup :: LaTeX",
+    "Topic :: Text Processing :: Markup :: Markdown",
 ]
 license-expression = "BSD-2-Clause"
 license-file = "LICENSE"
