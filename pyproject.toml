@@ -1,6 +1,6 @@
 [project]
 name = "greek-numeral"
-version = "0.2.1"
+version = "0.3.0"
 description = "Converting standard Arabic numerals to Greek numerals (or vice versa)"
 readme = "README.md"
 authors = [
