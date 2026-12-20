@@ -1,0 +1,264 @@
+# vim:set sw=4 ts=8 et fileencoding=utf8:
+# SPDX-License-Identifier: BSD-2-Clause
+# SPDX-FileCopyrightText: 2026 Serguei E. Leontiev (leo@sai.msu.ru)
+
+import functools
+import operator
+
+from ._common import *
+
+
+class GreekEncoder:
+    """Conversion integer to Greek numerals.
+
+    Parameters
+    ----------
+    fmt: GreekFormat = "latex", optional
+        Required output format;
+
+    notation: GreekNotation = "myriad", optional
+        Required output notation;
+
+    implicit: bool = False, optional
+        Don't marking Greek numerals (for tables or equations);
+
+    modern: bool = False, optional
+        Modern, for numbers up to 999, a _keraia_ (κεραία) is placed to the
+        upper right; for other cases, a _lower keraia_ is placed to the left;
+
+        Otherwise, mark by a horizontal bar above the numeral, as found in
+        manuscripts or their printed editions;
+
+    uppercase: bool = False, optional
+        Use uppercase Greek digits/letters (for Myriad notation — only for
+        lower part, after Myriad, to avoid ambiguities);
+
+    use: str, optional
+        Alternative set of Greek digits, keraias or myriad for conversion.
+
+    Heiberg in Almagest use "εϟ" for digits 5 and 90 (default):
+    >>> GreekEncoder("unicode", implicit=True).cvt(195)
+    'ρϟε'
+
+    But Smyth in "A Greek Grammar For Colleges" use "ϵϙ" for this digits:
+    >>> GreekEncoder("unicode", implicit=True, use="ϵϙ").cvt(195)
+    'ρϙϵ'
+
+    Heiberg & Smyth use "ϛσ" for digits 6 and 200 (default):
+    >>> GreekEncoder('unicode', implicit=True).cvt(266)
+    'σξϛ'
+
+    But others may use "ϝς" for this digits (warning: in some fonts, the
+    symbols STIGMA and FINAL SIGMA are very similar):
+    >>> GreekEncoder('unicode', implicit=True, use="ϝς").cvt(266)
+    'ςξϝ'
+
+    Exceptions
+    ----------
+    GreekValueError(ValueError)
+        If number greater 10**10 - 1 for myriad notation or greater 10**6 - 1
+        for simple notation.
+    """
+
+    def __init__(
+        self,
+        fmt=GreekFormat.LATEX,
+        /,
+        notation=GreekNotation.MYRIAD,
+        *,
+        implicit=False,
+        modern=False,
+        uppercase=False,
+        use=None,
+    ):
+        self.fmt = GreekFormat(fmt)
+        self.notation = GreekNotation(notation)
+        self.implicit = implicit
+        self.modern = modern
+        self.uppercase = uppercase
+        if use:
+            self._patch_tables(use)
+
+    _encoder_commands = ()
+    # TODO: _overlineN = "\N{COMBINING OVERLINE}"  # Bug(?) in macOS Terminal
+    _overlineN = "\N{COMBINING CONJOINING MACRON}"
+    _overline1 = "\N{COMBINING OVERLINE}"
+    _myriad_tuple = ("\N{GREEK CAPITAL LETTER MU}", "M")
+    _low_keraia_tuple = ("\N{GREEK LOWER NUMERAL SIGN}", ",")
+    _keraia_tuple = (
+        "\N{GREEK NUMERAL SIGN}",
+        "'",
+        "\N{MODIFIER LETTER PRIME}",
+        "\N{ACUTE ACCENT}",
+    )
+    _diophantus_sep_tuple = (".",)
+    _zero_tuple = ("", "\N{GREEK ZERO SIGN}", "\N{GREEK CAPITAL LETTER OMICRON}")
+    _digits_tuple = (
+        (
+            ("",),
+            ("α",),
+            ("β",),
+            ("γ",),
+            ("δ",),
+            ("\N{GREEK SMALL LETTER EPSILON}", "\N{GREEK LUNATE EPSILON SYMBOL}"),
+            ("\N{GREEK SMALL LETTER STIGMA}", "\N{GREEK SMALL LETTER DIGAMMA}"),
+            ("ζ",),
+            ("η",),
+            ("θ",),
+        ),
+        (
+            ("",),
+            ("\N{GREEK SMALL LETTER IOTA}",),
+            ("\N{GREEK SMALL LETTER KAPPA}",),
+            ("λ",),
+            ("μ",),
+            ("\N{GREEK SMALL LETTER NU}",),
+            ("ξ",),
+            ("\N{GREEK SMALL LETTER OMICRON}",),
+            ("π",),
+            ("ϟ", "ϙ"),
+        ),
+        (
+            ("",),
+            ("ρ",),
+            ("σ", "\N{GREEK SMALL LETTER FINAL SIGMA}"),
+            ("τ",),
+            ("\N{GREEK SMALL LETTER UPSILON}",),
+            ("φ",),
+            ("χ",),
+            ("ψ",),
+            ("ω",),
+            ("ϡ", "\N{GREEK SMALL LETTER ARCHAIC SAMPI}"),
+        ),
+    )
+
+    assert len(_digits_tuple) == 3
+    for _d in _digits_tuple:
+        assert len(_d) == 10 and _d[0] == ("",), f"{len(_d)=} {_d[0]=}"
+
+    myriad = _myriad_tuple[0]
+    _myriad_mathml = f"&#{ord(myriad)};"
+    low_keraia = _low_keraia_tuple[0]
+    keraia = _keraia_tuple[0]
+    diophantus_sep = _diophantus_sep_tuple[0]
+    zero = _zero_tuple[0]
+
+    # FIXME: упростить инициализацию без костылей `for _digits in [digits_tuple...`
+    _rev_digits = functools.reduce(
+        operator.or_,
+        [
+            dict.fromkeys(_digits[p][d], (p, d))
+            for _digits in [_digits_tuple]
+            for p in range(3)
+            for d in range(1, 10)
+        ],
+        {},
+    )
+    digits = tuple(
+        tuple(_digits[p][d][0] for d in range(10))
+        for _digits in [_digits_tuple]
+        for p in range(3)
+    )
+
+    def _patch_tables(self, use):
+        for u in use:
+            if u in type(self)._myriad_tuple:
+                self.myriad = u
+                self._myriad_mathml = f"&#{ord(self.myriad)};"
+            elif u in type(self)._keraia_tuple:
+                self.keraia = u
+            elif u in type(self)._low_keraia_tuple:
+                self.low_keraia = u
+            else:
+                self.digits = list(self.digits)
+                p, d = self._rev_digits[u.lower()]
+                self.digits[p] = list(self.digits[p])
+                self.digits[p][d] = u
+
+    def _unicode_overline(self, u):
+        if u and u[0] == self.low_keraia:
+            return u[0] + self._unicode_overline(u[1:])
+        if 1 < len(u):
+            return self._overlineN.join(u)
+        return u + self._overline1 if u else u
+
+    def _cvt_segment(self, number, maxlen, maxnum, implicit, uppercase):
+        if not number:
+            return ""
+        s = str(number)
+        l = len(s)
+        if l > maxlen:
+            raise GreekValueError(f"argument too large, greater {maxnum} {l=}")
+        res = "".join(
+            [
+                ("" if (l - 1 - i) < 3 or "0" == s[i] else self.low_keraia)
+                + self.digits[(l - 1 - i) % 3][int(s[i])]
+                for i in range(l)
+            ]
+        )
+        if uppercase:
+            res = res.upper()
+        if not implicit and self.modern and l <= 3:
+            res += self.keraia
+        if self.fmt == GreekFormat.LATEX:
+            res = r"\text{" + res + r"}"
+            if not self.modern and not implicit:
+                res = r"\overline{\mathstrut" + res + r"}"
+        elif not self.modern and not implicit:
+            res = self._unicode_overline(res)
+        return res
+
+    _encoder_commands = tuple(
+        set(_encoder_commands) | {r"\text{", r"\overline{", r"\mathstrut"}
+    )
+
+    def cvt(self, number):
+        """Conversion integer to Greek numerals.
+
+        Parameters
+        ----------
+        number
+            The integer to be converted into a Greek numeral is int(number).
+        """
+        if self.notation == GreekNotation.SIMPLE or number < 10_000:
+            return self._cvt_segment(
+                number, 6, "999_999", self.implicit, self.uppercase
+            )
+        nhigh, nlow = divmod(number, 10_000)
+        low = self._cvt_segment(
+            nlow, 4, "INTERNAL ERROR", self.implicit, self.uppercase
+        )
+        if self.notation == GreekNotation.MYRIAD:
+            high = self._cvt_segment(
+                nhigh, 6, "9_999_999_999", implicit=True, uppercase=False
+            )
+            if self.fmt == GreekFormat.UNICODE:
+                return high + self.myriad + low
+            elif self.fmt == GreekFormat.MATHML:
+                return (
+                    "<math><mover><mn>"
+                    + self._myriad_mathml
+                    + "</mn><mn>"
+                    + high
+                    + "</mn><!--"
+                    + self.myriad
+                    + "--></mover><mn>"
+                    + low
+                    + "</mn></math>"
+                )
+            return r"\overset{" + high + r"}{\mathrm{" + self.myriad + "}}" + low
+        high = self.cvt(nhigh, (self.modern or self.implicit), self.uppercase)
+        return high + self.diophantus_sep + low  # FIXME: Нотация Диофанта и керея?
+
+    _encoder_commands = tuple(
+        set(_encoder_commands)
+        | {
+            "<math><mover><mn>",
+            "</mn><mn>",
+            "</mn><!--",
+            "--></mover><mn>",
+            "</mn></math>",
+            r"\overset{",
+            r"\mathrm{",
+        }
+    )
