@@ -243,12 +243,12 @@ class GreekEncoder:
         if fmt.startswith("latex"):
             low = r"\text{" + low + r"}"
             if not modern and not implicit:
-                low = r"\overline{" + low + r"}"
+                low = r"\overline{" + low + r"\vphantom{Z}}"
         elif not modern and not implicit:
             low = self._unicode_overline(low)
         return low
 
-    _encoder_commands |= {r"\text{", r"\overline{"}
+    _encoder_commands |= {r"\text{", r"\overline{", r"\vphantom{Z}}"}
 
     def __init__(self, number, use=None):
         number = int(number)
