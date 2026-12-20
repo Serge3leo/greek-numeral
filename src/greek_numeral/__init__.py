@@ -38,9 +38,9 @@ import enum
 import functools
 import operator
 import unicodedata
-from typing import ClassVar
 
 
+@enum.unique
 class GreekFormat(enum.StrEnum):
     """GreekFormat(enum.StrEnum) - Greek numeral notation
 
@@ -59,38 +59,41 @@ class GreekFormat(enum.StrEnum):
     UNICODE = enum.auto()
 
 
+@enum.unique
+class GreekNotation(enum.StrEnum):
+    """GreekNotation(enum.StrEnum) - Greek numeral notation
+
+    "any"
+        Allow any notation;
+
+    "diophantus"
+        Diophantus notation (allow diophantus or simple);
+
+    "myriad"
+        Myriad notation (allow myriad or simple);
+
+    "simple"
+        Simple notation.
+    """
+
+    ANY = enum.auto()
+    _DIOPHANTUS = enum.auto()
+    DIOPHANTUS = enum.auto()
+    _MYRIAD = enum.auto()
+    MYRIAD = enum.auto()
+    SIMPLE = enum.auto()
+
+
 class GreekEncoder:
     """Conversion integer to Greek numerals.
 
     Parameters
     ----------
-    number
-        The integer to be converted into a Greek numeral is int(number);
-
-    use: str, optional
-        Alternative set of Greek digits, keraias, myriad for conversion.
-
-    Heiberg in Almagest use "εϟ" for digits 5 and 90 (default):
-    >>> GreekEncoder(195).myriad('unicode', implicit=True)
-    'ρϟε'
-
-    But Smyth in "A Greek Grammar For Colleges" use "ϵϙ" for this digits:
-    >>> GreekEncoder(195, use="ϵϙ").myriad('unicode', implicit=True)
-    'ρϙϵ'
-
-    Heiberg & Smyth use "ϛσ" for digits 6 and 200 (default):
-    >>> GreekEncoder(266).myriad('unicode', implicit=True)
-    'σξϛ'
-
-    But others may use "ϝς" for this digits:
-    >>> GreekEncoder(266, use="ϝς").myriad('unicode', implicit=True)
-    'ςξϝ'
-
-    Common parameters of conversion methods
-    ---------------------------------------
-
     fmt: GreekFormat = "latex", optional
         Required output format;
+
+    notation: GreekNotation = "myriad", optional
+        Required output notation;
 
     implicit: bool = False, optional
         Don't marking Greek numerals (for tables or equations);
@@ -106,34 +109,67 @@ class GreekEncoder:
         Use uppercase Greek digits/letters (for Myriad notation — only for
         lower part, after Myriad, to avoid ambiguities);
 
+    use: str, optional
+        Alternative set of Greek digits, keraias or myriad for conversion.
+
+    Heiberg in Almagest use "εϟ" for digits 5 and 90 (default):
+    >>> GreekEncoder("unicode", implicit=True).cvt(195)
+    'ρϟε'
+
+    But Smyth in "A Greek Grammar For Colleges" use "ϵϙ" for this digits:
+    >>> GreekEncoder("unicode", implicit=True, use="ϵϙ").cvt(195)
+    'ρϙϵ'
+
+    Heiberg & Smyth use "ϛσ" for digits 6 and 200 (default):
+    >>> GreekEncoder('unicode', implicit=True).cvt(266)
+    'σξϛ'
+
+    But others may use "ϝς" for this digits (warning: in some fonts, the
+    symbols STIGMA and FINAL SIGMA are very similar):
+    >>> GreekEncoder('unicode', implicit=True, use="ϝς").cvt(266)
+    'ςξϝ'
+
     Exceptions
     ----------
-        GreekValueError(ValueError)
+    GreekValueError(ValueError)
+        If number greater 10**10 - 1 for myriad notation or greater 10**6 - 1
+        for simple notation.
     """
 
-    def _cvt_args(
-        self, fmt=GreekFormat.LATEX, implicit=False, modern=False, uppercase=False
+    def __init__(
+        self,
+        fmt=GreekFormat.LATEX,
+        /,
+        notation=GreekNotation.MYRIAD,
+        *,
+        implicit=False,
+        modern=False,
+        uppercase=False,
+        use=None,
     ):
-        self._fmt = GreekFormat(fmt)
-        self._implicit = implicit
-        self._modern = modern
-        self._uppercase = uppercase
+        self.fmt = GreekFormat(fmt)
+        self.notation = GreekNotation(notation)
+        self.implicit = implicit
+        self.modern = modern
+        self.uppercase = uppercase
+        if use:
+            self._patch_tables(use)
 
+    _encoder_commands = ()
     # TODO: _overlineN = "\N{COMBINING OVERLINE}"  # Bug(?) in macOS Terminal
     _overlineN = "\N{COMBINING CONJOINING MACRON}"
     _overline1 = "\N{COMBINING OVERLINE}"
-    myriads = ("\N{GREEK CAPITAL LETTER MU}", "M")
-    _myriad_mathml = f"&#{ord(myriads[0])};"
-    low_keraias = ("\N{GREEK LOWER NUMERAL SIGN}", ",")
-    keraias = (
+    _myriad_tuple = ("\N{GREEK CAPITAL LETTER MU}", "M")
+    _low_keraia_tuple = ("\N{GREEK LOWER NUMERAL SIGN}", ",")
+    _keraia_tuple = (
         "\N{GREEK NUMERAL SIGN}",
         "'",
         "\N{MODIFIER LETTER PRIME}",
         "\N{ACUTE ACCENT}",
     )
-    diophantus_seps = (".",)
-    zeros = ("\N{GREEK ZERO SIGN}",)
-    digits = (
+    _diophantus_sep_tuple = (".",)
+    _zero_tuple = ("", "\N{GREEK ZERO SIGN}", "\N{GREEK CAPITAL LETTER OMICRON}")
+    _digits_tuple = (
         (
             ("",),
             ("α",),
@@ -171,249 +207,137 @@ class GreekEncoder:
             ("ϡ", "\N{GREEK SMALL LETTER ARCHAIC SAMPI}"),
         ),
     )
-    # FIXME: упростить инициализацию без костылей `for _digits, _low_keraias in [(digits, low_keraias...`
-    digits += (
-        tuple(
-            tuple((_low_keraias[0] + d if d else d) for d in v)
-            for _digits, _low_keraias in [(digits, low_keraias)]
-            for v in _digits[0]
-        ),
-    )
-    _encoder_commands: ClassVar[set[str]] = set()  # TODO: collect commands
 
-    assert len(digits) == 4
-    for _d in digits:
+    assert len(_digits_tuple) == 3
+    for _d in _digits_tuple:
         assert len(_d) == 10 and _d[0] == ("",), f"{len(_d)=} {_d[0]=}"
+
+    myriad = _myriad_tuple[0]
+    _myriad_mathml = f"&#{ord(myriad)};"
+    low_keraia = _low_keraia_tuple[0]
+    keraia = _keraia_tuple[0]
+    diophantus_sep = _diophantus_sep_tuple[0]
+    zero = _zero_tuple[0]
+
+    # FIXME: упростить инициализацию без костылей `for _digits in [digits_tuple...`
     _rev_digits = functools.reduce(
         operator.or_,
         [
             dict.fromkeys(_digits[p][d], (p, d))
-            for _digits in [digits]
-            for p in range(4)
+            for _digits in [_digits_tuple]
+            for p in range(3)
             for d in range(1, 10)
         ],
         {},
     )
+    digits = tuple(
+        tuple(_digits[p][d][0] for d in range(10))
+        for _digits in [_digits_tuple]
+        for p in range(3)
+    )
 
     def _patch_tables(self, use):
         for u in use:
-            if u in type(self).myriads:
-                self.myriads = (u,)
-            elif u in type(self).keraias:
-                self.keraias = (u,)
-            elif u in type(self).low_keraias:
-                self.low_keraias = (u,)
-                self.digits = list(self.digits)
-                self.digits[3] = [
-                    (self.low_keraias[0] + s[0][1:] if s[0] else "",)
-                    for s in self.digits[3]
-                ]
+            if u in type(self)._myriad_tuple:
+                self.myriad = u
+                self._myriad_mathml = f"&#{ord(self.myriad)};"
+            elif u in type(self)._keraia_tuple:
+                self.keraia = u
+            elif u in type(self)._low_keraia_tuple:
+                self.low_keraia = u
             else:
                 self.digits = list(self.digits)
                 p, d = self._rev_digits[u.lower()]
                 self.digits[p] = list(self.digits[p])
-                self.digits[p][d] = (u,)
-                if p == 0:
-                    self.digits[3] = list(self.digits[3])
-                    self.digits[3][d] = (self.low_keraias[0] + u,)
-
-    def _10k_to_greek(self, number):
-        result = ""
-        cnt = 0
-        while number:
-            number, d = divmod(number, 10)
-            result = self.digits[cnt][d][0] + result
-            cnt += 1
-        return result
+                self.digits[p][d] = u
 
     def _unicode_overline(self, u):
-        if u and u[0] == self.low_keraias[0]:
+        if u and u[0] == self.low_keraia:
             return u[0] + self._unicode_overline(u[1:])
         if 1 < len(u):
             return self._overlineN.join(u)
         return u + self._overline1 if u else u
 
-    def _low_to_greek(self, low, fmt, implicit, modern, uppercase):
-        if not low:
-            return low
-        if uppercase:
-            low = low.upper()
-        if not implicit and modern:
-            low += self.keraias[0]
-        if fmt.startswith("latex"):
-            low = r"\text{" + low + r"}"
-            if not modern and not implicit:
-                low = r"\overline{\mathstrut" + low + r"}"
-        elif not modern and not implicit:
-            low = self._unicode_overline(low)
-        return low
-
-    _encoder_commands |= {r"\text{", r"\overline{", r"\mathstrut"}
-
-    def __init__(self, number, use=None):
-        number = int(number)
-        if use:
-            self._patch_tables(use)
-        self._value = []
-        while number:
-            number, d = divmod(number, 10_000)
-            self._value.append(self._10k_to_greek(d))
-
-    def diophantus(self, *args, **kwargs):
-        """Diophantus’s notation for numbers of arbitrary size.
-
-        Parameters
-        ----------
-            See common parameters above.
-
-        >>> GreekEncoder(587_571_750_269).diophantus('unicode', implicit=True)
-        '͵εωοε.͵ζροε.σξθ'
-        >>> GreekEncoder(10**12+1).diophantus('unicode', implicit=True)
-        'α...α'
-        """
-        self._cvt_args(*args, **kwargs)
-        if self._implicit or not self._modern:
-            suffix = ""
-        else:
-            suffix = self.keraias[0]
-            self._implicit = True
-            self._modern = False
-        return (
-            self.diophantus_seps[0].join(
-                [
-                    self._low_to_greek(
-                        d,
-                        fmt=self._fmt,
-                        implicit=self._implicit,
-                        modern=self._modern,
-                        uppercase=self._uppercase,
-                    )
-                    for d in self._value[::-1]
-                ]
-            )
-            + suffix
+    def _cvt_segment(self, number, maxlen, maxnum, implicit, uppercase):
+        if not number:
+            return ""
+        s = str(number)
+        l = len(s)
+        if l > maxlen:
+            raise GreekValueError(f"argument too large, greater {maxnum} {l=}")
+        res = "".join(
+            [
+                ("" if (l - 1 - i) < 3 or "0" == s[i] else self.low_keraia)
+                + self.digits[(l - 1 - i) % 3][int(s[i])]
+                for i in range(l)
+            ]
         )
+        if uppercase:
+            res = res.upper()
+        if not implicit and self.modern and l <= 3:
+            res += self.keraia
+        if self.fmt == GreekFormat.LATEX:
+            res = r"\text{" + res + r"}"
+            if not self.modern and not implicit:
+                res = r"\overline{\mathstrut" + res + r"}"
+        elif not self.modern and not implicit:
+            res = self._unicode_overline(res)
+        return res
 
-    def myriad(self, *args, **kwargs):
-        """Myriad notation.
+    _encoder_commands = tuple(
+        set(_encoder_commands) | {r"\text{", r"\overline{", r"\mathstrut"}
+    )
+
+    def cvt(self, number):
+        """Conversion integer to Greek numerals.
 
         Parameters
         ----------
-            See common parameters above.
-
-        Uppercase - only for lower part, after Myriad, to avoid ambiguities.
-
-        >>> GreekEncoder(10_000).myriad('unicode', implicit=True)
-        'αΜ'
-        >>> GreekEncoder(8_000_001).myriad('unicode', uppercase=True, implicit=True)
-        'ωΜΑ'
-        >>> GreekEncoder(841).myriad('unicode', uppercase=True, implicit=True)
-        'ΩΜΑ'
-
-        Typically used for numbers not exceeding
-        >>> GreekEncoder(99_999_999).myriad('unicode', implicit=True)
-        '͵θϡϟθΜ͵θϡϟθ'
-
-        Theoretical maximum
-        >>> GreekEncoder(9_999_999_999).myriad('unicode', implicit=True)  # doctest: +SKIP
-        '͵ϡ͵ϟ͵θϡϟθΜ͵θϡϟθ'
-
-        >>> GreekEncoder(10_000_000_000).myriad('unicode', implicit=True)
-        Traceback (most recent call last):
-        ...
-        greek_numeral.GreekValueError: argument too large, greater 9_999_999_999...
+        number
+            The integer to be converted into a Greek numeral is int(number).
         """
-        self._cvt_args(*args, **kwargs)
-        if len(self._value) > 2:
-            raise GreekValueError(
-                "argument too large, greater 9_999_999_999: {len(self._value)=}"
+        if self.notation == GreekNotation.SIMPLE or number < 10_000:
+            return self._cvt_segment(
+                number, 6, "999_999", self.implicit, self.uppercase
             )
-        assert len(self._value) <= 2
-        if not self._value[0]:
-            result = ""
-        else:
-            result = self._low_to_greek(
-                self._value[0],
-                fmt=self._fmt,
-                implicit=self._implicit,
-                modern=self._modern,
-                uppercase=self._uppercase,
+        nhigh, nlow = divmod(number, 10_000)
+        low = self._cvt_segment(
+            nlow, 4, "INTERNAL ERROR", self.implicit, self.uppercase
+        )
+        if self.notation == GreekNotation.MYRIAD:
+            high = self._cvt_segment(
+                nhigh, 6, "9_999_999_999", implicit=True, uppercase=False
             )
-        if len(self._value) == 2:
-            if self._fmt == GreekFormat.LATEX:
-                result = (
-                    r"\overset{\text{"
-                    + self._value[1]
-                    + r"}}{\mathrm{"
-                    + self.myriads[0]
-                    + "}}"
-                    + result
-                )
-            elif self._fmt == GreekFormat.MATHML:
-                result = (
+            if self.fmt == GreekFormat.UNICODE:
+                return high + self.myriad + low
+            elif self.fmt == GreekFormat.MATHML:
+                return (
                     "<math><mover><mn>"
                     + self._myriad_mathml
                     + "</mn><mn>"
-                    + self._value[1]
+                    + high
                     + "</mn><!--"
-                    + self.myriads[0]
+                    + self.myriad
                     + "--></mover><mn>"
-                    + result
+                    + low
                     + "</mn></math>"
                 )
-            else:
-                result = self._value[1] + self.myriads[0] + result
-        return result
+            return r"\overset{" + high + r"}{\mathrm{" + self.myriad + "}}" + low
+        high = self.cvt(nhigh, (self.modern or self.implicit), self.uppercase)
+        return high + self.diophantus_sep + low  # FIXME: Нотация Диофанта и керея?
 
-    _encoder_commands |= {
-        r"\overset{",
-        r"\text{",
-        r"\mathrm{",
-        "<math><mover><mn>" + _myriad_mathml + "</mn><mn>",
-        "</mn><!--",
-        "--></mover><mn>",
-        "</mn></math>",
-    }
-
-    def simple(self, *args, **kwargs):
-        """Simple notation.
-
-        Parameters
-        ----------
-            See common parameters above.
-
-        Examples of numerals from various textbooks on the Ancient Greek
-        language (use ",'" as lower keraia and keraia):
-        >>> GreekEncoder(2_000, use=",'").simple('unicode', modern=True)
-        ",β'"
-        >>> GreekEncoder(10_000, use=",'").simple('unicode', modern=True)  # doctest: +SKIP
-        ",ι'"
-        >>> GreekEncoder(20_000, use=",'").simple('unicode', modern=True)  # doctest: +SKIP
-        ",κ'"
-        >>> GreekEncoder(50_000, use=",'").simple('unicode', modern=True)  # doctest: +SKIP
-        ",ν'"
-        >>> GreekEncoder(100_000, use=",'").simple('unicode', modern=True)  # doctest: +SKIP
-        ",ρ'"
-
-        Typically used for numbers not exceeding:
-        >>> GreekEncoder(9_999, use=",'").simple("unicode", modern=True)
-        ",θϡϟθ'"
-
-        Theoretical maximum:
-        >>> GreekEncoder(999_999).simple('unicode', implicit=True)  # doctest: +SKIP
-        ",ϡ͵ϟ͵θϡϟθ'"
-
-        >>> GreekEncoder(1_000_000).simple('unicode', implicit=True)
-        Traceback (most recent call last):
-        ...
-        greek_numeral.GreekValueError: argument too large, greater 999_999...
-        """
-        self._cvt_args(*args, **kwargs)
-        if len(self._value) > 1:
-            raise GreekValueError(
-                "argument too large, greater 999_999: {len(self._value)=}"
-            )
-        return self.myriad(*args, **kwargs)  # TODO
+    _encoder_commands = tuple(
+        set(_encoder_commands)
+        | {
+            "<math><mover><mn>",
+            "</mn><mn>",
+            "</mn><!--",
+            "--></mover><mn>",
+            "</mn></math>",
+            r"\overset{",
+            r"\mathrm{",
+        }
+    )
 
 
 Encoder = GreekEncoder  # Сокращение для greek_numeral.Encoder
@@ -483,31 +407,6 @@ def greek_equivalence(*args) -> set[str]:
     res = set(args) | {c.upper() for c in args}
     res |= {unicodedata.normalize("NFKD", c) for c in res}
     return res | {greek_nfkd.get(c, c) for c in res}
-
-
-@enum.unique
-class GreekNotation(enum.StrEnum):
-    """GreekNotation(enum.StrEnum) - Greek numeral notation
-
-    "any"
-        Allow any notation;
-
-    "diophantus"
-        Diophantus notation (allow diophantus or simple);
-
-    "myriad"
-        Myriad notation (allow myriad or simple);
-
-    "simple"
-        Simple notation.
-    """
-
-    ANY = enum.auto()
-    _DIOPHANTUS = enum.auto()
-    DIOPHANTUS = enum.auto()
-    _MYRIAD = enum.auto()
-    MYRIAD = enum.auto()
-    SIMPLE = enum.auto()
 
 
 @enum.unique
