@@ -1,5 +1,5 @@
 ---
-name: Python package by uv
+name: CI tests
 
 on:  # yamllint disable-line rule:truthy
   push:
