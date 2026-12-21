@@ -167,6 +167,8 @@ class GreekEncoder:
                 self.keraia = u
             elif u in type(self)._low_keraia_tuple:
                 self.low_keraia = u
+            elif u in type(self)._zero_tuple:
+                self.zero = u
             else:
                 self.digits = list(self.digits)
                 p, d = self._rev_digits[u.lower()]
@@ -180,9 +182,9 @@ class GreekEncoder:
             return self._overlineN.join(u)
         return u + self._overline1 if u else u
 
-    def _cvt_segment(self, number, maxlen, maxnum, implicit, uppercase):
+    def _cvt_segment(self, number, maxlen, maxnum, implicit, uppercase, zero):
         if not number:
-            return ""
+            return zero
         s = str(number)
         l = len(s)
         if l > maxlen:
@@ -211,26 +213,70 @@ class GreekEncoder:
     )
 
     def cvt(self, number, *, implicit=None):
-        """Conversion integer to Greek numerals.
+        r"""Conversion integer to Greek numerals.
 
         Parameters
         ----------
         number
             The integer to be converted into a Greek numeral is int(number).
+
+        >>> smpl = GreekEncoder("unicode", "simple", use=",", implicit=True)
+        >>> smpl.cvt(10**4)
+        ',ι'
+        >>> smpl.cvt(10**6 - 1)
+        ',ϡ,ϟ,θϡϟθ'
+        >>> smpl.cvt(10**6)
+        Traceback (most recent call last):
+        ...
+        greek_numeral._common.GreekValueError: argument too large, greater 999_999...
+
+        >>> mrd = GreekEncoder(use=",M")
+        >>> print(mrd.cvt(10**8))
+        \overset{\text{,ι}}{\mathrm{M}}
+        >>> print(mrd.cvt(10**10 - 1))
+        \overset{\text{,ϡ,ϟ,θϡϟθ}}{\mathrm{M}}\overline{\mathstrut\text{,θϡϟθ}}
+        >>> print(mrd.cvt(10**10))
+        Traceback (most recent call last):
+        ...
+        greek_numeral._common.GreekValueError: argument too large, greater 9_999_999_999...
+
+        >>> dphnt = GreekEncoder("unicode", "diophantus", use=",", implicit=True)
+        >>> dphnt.cvt(5875_7175_0269)
+        ',εωοε.,ζροε.σξθ'
+        >>> dphnt.cvt(10**63)
+        ',α...............'
+        >>> zdphnt = GreekEncoder("unicode", "diophantus", use=",\N{GREEK ZERO SIGN}", implicit=True)
+        >>> zdphnt.cvt(10**63)
+        ',α.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊'
         """
         if implicit is None:
             implicit = self.implicit
         if self.notation == GreekNotation.SIMPLE or number < 10_000:
             return self._cvt_segment(
-                number, 6, "999_999", implicit=implicit, uppercase=self.uppercase
+                number,
+                6,
+                "999_999",
+                implicit=implicit,
+                uppercase=self.uppercase,
+                zero=self.zero,
             )
         nhigh, nlow = divmod(number, 10_000)
-        low = self._cvt_segment(
-            nlow, 4, "INTERNAL ERROR", implicit=implicit, uppercase=self.uppercase
-        )
         if self.notation == GreekNotation.MYRIAD:
+            low = self._cvt_segment(
+                nlow,
+                4,
+                "INTERNAL ERROR",
+                implicit=implicit,
+                uppercase=self.uppercase,
+                zero="",
+            )
             high = self._cvt_segment(
-                nhigh, 6, "9_999_999_999", implicit=True, uppercase=False
+                nhigh,
+                6,
+                "9_999_999_999",
+                implicit=True,
+                uppercase=False,
+                zero="INTERNAL ERROR",
             )
             if self.fmt == GreekFormat.UNICODE:
                 return high + self.myriad + low
@@ -247,6 +293,14 @@ class GreekEncoder:
                     + "</mn></math>"
                 )
             return r"\overset{" + high + r"}{\mathrm{" + self.myriad + "}}" + low
+        low = self._cvt_segment(
+            nlow,
+            4,
+            "INTERNAL ERROR",
+            implicit=implicit,
+            uppercase=self.uppercase,
+            zero=self.zero,
+        )
         high = self.cvt(nhigh, implicit=(self.modern or implicit))
         return high + self.diophantus_sep + low  # FIXME: Нотация Диофанта и керея?
 
