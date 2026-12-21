@@ -25,7 +25,7 @@ _greek_nfkd_latex = {
     "\N{GREEK CAPITAL LETTER NU}": "N",
     "\N{GREEK CAPITAL LETTER OMICRON}": "O",
     "\N{GREEK CAPITAL LETTER RHO}": "P",
-    "\N{GREEK CAPITAL LETTER TAU}": "T",
+    # TODO "\N{GREEK CAPITAL LETTER TAU}": "T",
     "\N{GREEK CAPITAL LETTER CHI}": "X",
 }
 _greek_nfkd_random = {
@@ -34,7 +34,8 @@ _greek_nfkd_random = {
     "\N{GREEK LETTER DIGAMMA}": "F",
     "\N{GREEK SMALL LETTER DIGAMMA}": "f",
     "\N{GREEK CAPITAL LETTER SAN}": "M",
-    "\N{GREEK CAPITAL LETTER ARCHAIC SAMPI}": "T",
+    # TODO "\N{GREEK CAPITAL LETTER ARCHAIC SAMPI}": "T",
+    # TODO "\N{GREEK SMALL LETTER ARCHAIC SAMPI}": "T",
     # "\N{GREEK CAPITAL LETTER ALPHA}": "А",
     # "\N{GREEK CAPITAL LETTER BETA}": "В",
     # "\N{GREEK CAPITAL LETTER ETA}": "Н",
@@ -112,8 +113,10 @@ class GreekDecoder:
 
     >>> GreekDecoder("͵αϡιζ")
     GreekDecoder(1_917, 'simple')
-    >>> GreekDecoder(",ATIZ")
+    >>> GreekDecoder(",AϠIZ")
     GreekDecoder(1_917, 'simple')
+    >>> "T\N{GREEK CAPITAL LETTER TAU}\N{GREEK SMALL LETTER ARCHAIC SAMPI}\N{GREEK CAPITAL LETTER ARCHAIC SAMPI}"
+    'TΤͳͲ'
     >>> GreekDecoder("αΜω")
     GreekDecoder(10_800, 'myriad')
     >>> GreekDecoder("αMΩ")
@@ -139,9 +142,9 @@ class GreekDecoder:
             {},
         )
 
-    _digit_1 = _greek_digits(GreekEncoder.digits[0], 1)
-    _digit_10 = _greek_digits(GreekEncoder.digits[1], 10)
-    _digit_100 = _greek_digits(GreekEncoder.digits[2], 100)
+    _digit_1 = _greek_digits(GreekEncoder._digits_tuple[0], 1)
+    _digit_10 = _greek_digits(GreekEncoder._digits_tuple[1], 10)
+    _digit_100 = _greek_digits(GreekEncoder._digits_tuple[2], 100)
     _myriads = greek_equivalence("M", "\N{GREEK CAPITAL LETTER MU}")
     _low_keraias = greek_equivalence(",", "\N{GREEK LOWER NUMERAL SIGN}")
     _keraias = greek_equivalence("'", "\N{GREEK NUMERAL SIGN}")

@@ -63,9 +63,7 @@ class GreekEncoder:
     def __init__(
         self,
         fmt=GreekFormat.LATEX,
-        /,
         notation=GreekNotation.MYRIAD,
-        *,
         implicit=False,
         modern=False,
         uppercase=False,
@@ -212,7 +210,7 @@ class GreekEncoder:
         set(_encoder_commands) | {r"\text{", r"\overline{", r"\mathstrut"}
     )
 
-    def cvt(self, number):
+    def cvt(self, number, *, implicit=None):
         """Conversion integer to Greek numerals.
 
         Parameters
@@ -220,13 +218,15 @@ class GreekEncoder:
         number
             The integer to be converted into a Greek numeral is int(number).
         """
+        if implicit is None:
+            implicit = self.implicit
         if self.notation == GreekNotation.SIMPLE or number < 10_000:
             return self._cvt_segment(
-                number, 6, "999_999", self.implicit, self.uppercase
+                number, 6, "999_999", implicit=implicit, uppercase=self.uppercase
             )
         nhigh, nlow = divmod(number, 10_000)
         low = self._cvt_segment(
-            nlow, 4, "INTERNAL ERROR", self.implicit, self.uppercase
+            nlow, 4, "INTERNAL ERROR", implicit=implicit, uppercase=self.uppercase
         )
         if self.notation == GreekNotation.MYRIAD:
             high = self._cvt_segment(
@@ -247,7 +247,7 @@ class GreekEncoder:
                     + "</mn></math>"
                 )
             return r"\overset{" + high + r"}{\mathrm{" + self.myriad + "}}" + low
-        high = self.cvt(nhigh, (self.modern or self.implicit), self.uppercase)
+        high = self.cvt(nhigh, implicit=(self.modern or implicit))
         return high + self.diophantus_sep + low  # FIXME: Нотация Диофанта и керея?
 
     _encoder_commands = tuple(

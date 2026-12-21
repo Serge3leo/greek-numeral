@@ -6,9 +6,8 @@
 from greek_numeral import *
 
 
-def _assert_source(en, diophantus=False, **kwargs):
-    enc = GreekEncoder(en, use=kwargs.pop("use", None))
-    g = enc.myriad(**kwargs) if not diophantus else enc.diophantus(**kwargs)
+def _assert_source(en, **kwargs):
+    g = GreekEncoder(**kwargs).cvt(en)
     n = GreekDecoder(g).value
     print(f"{en=:_} {g=} {n=:_} {(en==n)=}")
     assert en == n, f"{en=} {g=} {n=} {(en==n)=}"
@@ -39,5 +38,5 @@ def test_unknown():
     _assert_source(3129_9224)
     _assert_source(10_000_000)
     _assert_source(10800)
-    _assert_source(5875_7175_0269, diophantus=True)
+    _assert_source(5875_7175_0269, notation="diophantus")
     _assert_source(7175_0269)

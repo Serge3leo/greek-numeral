@@ -73,16 +73,16 @@ def test_numeral_action():
 
 @pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_myriad():
-    result = shell("greek-numeral -m -U 25101917")
+    result = shell("greek-numeral -i -U 25101917")
     assert result.exit_code == 0
-    assert result.stdout == f"͵βφιΜ͵ΑϠΙΖ\N{GREEK NUMERAL SIGN}{os.linesep}"
+    assert result.stdout == f"͵βφιΜ͵ΑϠΙΖ{os.linesep}"
 
 
 @pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_diophantus():
-    result = shell("greek-numeral -m -n diophantus 7111917")
+    result = shell("greek-numeral -i -n diophantus 7111917")
     assert result.exit_code == 0
-    assert result.stdout == f"ψια.͵αϡιζ\N{GREEK NUMERAL SIGN}{os.linesep}"
+    assert result.stdout == f"ψια.͵αϡιζ{os.linesep}"
 
 
 def test_decoder():
