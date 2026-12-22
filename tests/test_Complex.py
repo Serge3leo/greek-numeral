@@ -24,63 +24,60 @@ def test_random_bijection(bijection, bijection_high):
     if bijection <= 0:
         bijection = random.randint(-bijection, bijection_high)
     print(f"{bijection=} {bijection_high=}")
-    for p1 in range(0, 10_000, bijection):
-        for p2 in range(0, 10_000, 43):
-            for h, l in ((p1, p2), (p2, p1)):
-                i = h * 10_000 + l
-                if not i:
-                    continue
-                for kwargs in [
-                    {},
-                    {"fmt": "unicode"},
-                    {"modern": True},
-                    {"implicit": True},
-                    {"uppercase": True},
-                    {"uppercase": True, "fmt": "unicode"},
-                ]:
-                    g = GreekEncoder(i).diophantus(**kwargs)
-                    o = GreekDecoder(g).value
+    dgrc = GreekDecoder()
+    for kwargs in [
+        {},
+        {"fmt": "unicode"},
+        {"modern": True},
+        {"implicit": True},
+        {"uppercase": True},
+        {"uppercase": True, "fmt": "unicode"},
+    ]:
+        edphnt = GreekEncoder(notation="diophantus", **kwargs)
+        emrd = GreekEncoder(**kwargs)
+        for p1 in range(0, 10_000, bijection):
+            for p2 in range(0, 10_000, 43):
+                for h, l in ((p1, p2), (p2, p1)):
+                    i = h * 10_000 + l
+                    if not i:
+                        continue
+                    g = edphnt.cvt(i)
+                    o = dgrc.cvt(g)
                     assert i == o, f"{i=} {g=} {o=}, {kwargs=}"
-                    g = GreekEncoder(i).myriad(**kwargs)
-                    o = GreekDecoder(g).value
+                    g = emrd.cvt(i)
+                    o = dgrc.cvt(g)
                     assert i == o, f"{i=} {g=} {o=}, {kwargs=}"
 
 
 def test_one_digit_bijection():
-    for p in range(8):
-        for d in range(1, 10):
-            i = d * 10**p
-            assert GreekDecoder(GreekEncoder(i).myriad(uppercase=True)).value == i, (
-                f"{i=}"
-            )
-            assert GreekDecoder(GreekEncoder(i).myriad()).value == i, f"{i=}"
-            assert GreekDecoder(GreekEncoder(i).myriad("unicode")).value == i, f"{i=}"
-            assert (
-                GreekDecoder(GreekEncoder(i).myriad("unicode", modern=True)).value == i
-            ), f"{i=}"
-            assert GreekDecoder(GreekEncoder(i).myriad(modern=True)).value == i, f"{i=}"
+    for notation, digits in [("simple", 6), ("myriad", 10), ("diophantus", 17)]:
+        dgrc = GreekDecoder(notation=notation)
+        for kwargs in [
+            {"uppercase": True},
+            {},
+            {"fmt": "unicode"},
+            {"fmt": "unicode", "modern": True},
+            {"modern": True},
+        ]:
+            egrc = GreekEncoder(notation=notation, **kwargs)
+            for p in range(digits):
+                for d in range(1, 10):
+                    i = d * 10**p
+                    assert dgrc.cvt(egrc.cvt(i)) == i, f"{i=} {kwargs=}"
 
 
-@pytest.mark.xfail
 def test_use_bijection():
-    for p in range(8):
-        for d in range(1, 10):
-            i = d * 10**p
-            for u in "ϚM":
-                assert (
-                    GreekDecoder(GreekEncoder(i, use=u).myriad(uppercase=True)).value
-                    == i
-                ), f"{i=}"
-                assert GreekDecoder(GreekEncoder(i, use=u).myriad()).value == i, f"{i=}"
-                assert (
-                    GreekDecoder(GreekEncoder(i, use=u).myriad("unicode")).value == i
-                ), f"{i=}"
-                assert (
-                    GreekDecoder(
-                        GreekEncoder(i, use=u).myriad("unicode", modern=True)
-                    ).value
-                    == i
-                ), f"{i=}"
-                assert (
-                    GreekDecoder(GreekEncoder(i, use=u).myriad(modern=True)).value == i
-                ), f"{i=}"
+    dgrc = GreekDecoder()
+    for u in "ϛM":
+        for kwargs in [
+            {"uppercase": True},
+            {},
+            {"fmt": "unicode"},
+            {"fmt": "unicode", "modern": True},
+            {"modern": True},
+        ]:
+            egrc = GreekEncoder(**kwargs, use=u)
+            for p in range(8):
+                for d in range(1, 10):
+                    i = d * 10**p
+                    assert dgrc.cvt(egrc.cvt(i)) == i, f"{i=} {kwargs=}"

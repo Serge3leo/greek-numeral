@@ -12,12 +12,11 @@
 ## Прямое преобразование
 ```
 >>> import greek_numeral
->>> grc = greek_numeral.Encoder(191711)
->>> print(grc.myriad())
+>>> print(greek_numeral.Encoder().cvt(191711))
 \overset{\text{ιθ}}{\mathrm{Μ}}\overline{\mathstrut\text{͵αψια}}
->>> print(grc.myriad("mathml"))
+>>> print(greek_numeral.Encoder("mathml").cvt(191711))
 <math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover><mn>͵α︦ψ︦ι︦α</mn></math>
->>> print(grc.myriad("unicode"))
+>>> print(greek_numeral.Encoder("unicode").cvt(191711))
 ιθΜ͵α︦ψ︦ι︦α
 
 ```
@@ -27,7 +26,7 @@ $\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\mathstrut\text{͵αψια}}$
 
 ## Обратное преобразование
 ```
->>> print(greek_numeral.Decoder("μβ").value)
+>>> print(greek_numeral.Decoder().cvt("μβ"))
 42
 
 ```

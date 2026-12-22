@@ -1,6 +1,6 @@
 [project]
 name = "greek-numeral"
-version = "0.3.2"
+version = "0.4.0"
 description = "Converting standard Arabic numerals to Greek numerals (or vice versa)"
 readme = "README.md"
 authors = [
@@ -37,9 +37,7 @@ greek-numeral = "greek_numeral.cli:main"
 
 [project.urls]
 homepage = "https://github.com/Serge3leo/greek-numeral"
-documentation = "https://github.com/Serge3leo/greek-numeral/blob/main/docs/Greek%20numeral.ru.ipynb"
-#TODO: Documentation = "http://nbviewer.ipython.org/urls/raw.github.com/Serge3leo/main/docs/Greek%20numeral.ru.ipynb"
-#TODO: See: "http://nbviewer.ipython.org/urls/raw.github.com/mgaitan/fortran_magic/master/documentation.ipynb"
+documentation = "https://nbviewer.org/github/Serge3leo/greek-numeral/blob/main/docs/Greek_numeral.ipynb"
 
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]

@@ -6,10 +6,10 @@
 from greek_numeral import *
 
 
-def _assert_example(eg, en, check="arabic", diophantus=False, **kwargs):
-    n = GreekDecoder(eg).value
-    enc = GreekEncoder(n, use=kwargs.pop("use", None))
-    g = enc.myriad(**kwargs) if not diophantus else enc.diophantus(**kwargs)
+def _assert_example(eg, en, check="arabic", **kwargs):
+    n = GreekDecoder().cvt(eg)
+    # enc = GreekEncoder(n, use=kwargs.pop("use", None))
+    g = GreekEncoder(**kwargs).cvt(n)
     print(f"{eg=} {en=} {n=} {g=} {(en==n)=} {(eg==g)=}")
     if check == "greek":
         assert eg == g, f"{eg=} {en=} {n=} {g=} {(en==n)=} {(eg==g)=}"
@@ -23,7 +23,7 @@ def test_Heiberg_Almagest():
     """Проверка символов по умолчанию на совпадение с Almagest by Heiberg и
     переводом Веселовского
     """
-    tds = {c[0] for v in GreekEncoder.digits[:3] for c in v if len(c) > 1}
+    tds = {c[0] for v in GreekEncoder._digits_tuple for c in v if len(c) > 1}
     assert len(tds) == 5
     for g, a, hsrc, vsrc in (
         ("ϟε", 95, "Α'.ια' p.56", "I.11 стр. 24"),
@@ -86,7 +86,7 @@ def test_de_wikipedia():
         fmt="unicode",
         implicit=True,
         uppercase=True,
-        diophantus=True,
+        notation="diophantus",
     )
 
 
@@ -126,7 +126,15 @@ def test_fr_wikipedia():
 
 
 def test_en_wikipedia_Sampi():
-    """https://en.wikipedia.org/wiki/Sampi"""
+    """https://en.wikipedia.org/wiki/Sampi
+
+    Check by Reliable sources (RS):
+    https://search.et.gr/el/simple-search/?selectYear=1911&documentNumber=332
+    Τεύχος: Α
+    Έτος: 1911
+    Αριθμός Φ.Ε.Κ.: 332
+    https://search.et.gr/el/fek/?fekId=639792
+    """
     _assert_example(
         "͵ΓϠΝʹ",
         3950,

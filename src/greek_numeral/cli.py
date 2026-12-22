@@ -64,17 +64,14 @@ def parse_arguments():
 
 def dispatch(args):
     if not args.decoder:
-        kwargs = {
-            "fmt": args.fmt,
-            "implicit": args.implicit,
-            "modern": args.modern,
-            "uppercase": args.uppercase,
-        }
-        if args.notation == "myriad":
-            print(GreekEncoder(int(args.numeral), use=args.use).myriad(**kwargs))
-        elif args.notation == "simple":
-            print(GreekEncoder(int(args.numeral), use=args.use).simple(**kwargs))
-        else:
-            print(GreekEncoder(int(args.numeral), use=args.use).diophantus(**kwargs))
+        print(
+            GreekEncoder(
+                args.fmt,
+                notation=args.notation,
+                implicit=args.implicit,
+                modern=args.modern,
+                uppercase=args.uppercase,
+            ).cvt(int(args.numeral))
+        )
     else:
-        print(GreekDecoder(args.numeral).value)
+        print(GreekDecoder().cvt(args.numeral))
