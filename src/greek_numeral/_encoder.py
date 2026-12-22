@@ -160,14 +160,14 @@ class GreekEncoder:
 
     def _patch_tables(self, use):
         for u in use:
-            if u in type(self)._myriad_tuple:
+            if u in self._myriad_tuple:
                 self.myriad = u
                 self._myriad_mathml = f"&#{ord(self.myriad)};"
-            elif u in type(self)._keraia_tuple:
+            elif u in self._keraia_tuple:
                 self.keraia = u
-            elif u in type(self)._low_keraia_tuple:
+            elif u in self._low_keraia_tuple:
                 self.low_keraia = u
-            elif u in type(self)._zero_tuple:
+            elif u in self._zero_tuple:
                 self.zero = u
             else:
                 self.digits = list(self.digits)
@@ -196,10 +196,10 @@ class GreekEncoder:
                 for i in range(l)
             ]
         )
+        if not implicit and self.modern and res[-2:-1] != self.low_keraia:
+            res += self.keraia
         if uppercase:
             res = res.upper()
-        if not implicit and self.modern and l <= 3:
-            res += self.keraia
         if self.fmt == GreekFormat.LATEX:
             res = r"\text{" + res + r"}"
             if not self.modern and not implicit:
@@ -220,11 +220,14 @@ class GreekEncoder:
         number
             The integer to be converted into a Greek numeral is int(number).
 
-        >>> smpl = GreekEncoder("unicode", "simple", use=",", implicit=True)
+        Examples `use=",M'"` to replace "\N{GREEK LOWER NUMERAL SIGN}\N{GREEK
+        CAPITAL LETTER MU}\N{GREEK NUMERAL SIGN}" with ",M'".
+
+        >>> smpl = GreekEncoder("unicode", "simple", use=",'", modern=True)
         >>> smpl.cvt(10**4)
         ',ι'
         >>> smpl.cvt(10**6 - 1)
-        ',ϡ,ϟ,θϡϟθ'
+        ",ϡ,ϟ,θϡϟθ'"
         >>> smpl.cvt(10**6)
         Traceback (most recent call last):
         ...
@@ -302,7 +305,7 @@ class GreekEncoder:
             zero=self.zero,
         )
         high = self.cvt(nhigh, implicit=(self.modern or implicit))
-        return high + self.diophantus_sep + low  # FIXME: Нотация Диофанта и керея?
+        return high + self.diophantus_sep + low
 
     _encoder_commands = tuple(
         set(_encoder_commands)

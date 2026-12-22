@@ -110,7 +110,7 @@ def test_fr_wikipedia():
     _assert_example(
         "͵αϡιʹ",
         1910,
-        # TODO: "greek",  # TODO правила керея?
+        "greek",
         use="\N{MODIFIER LETTER PRIME}",
         fmt="unicode",
         modern=True,
@@ -118,7 +118,7 @@ def test_fr_wikipedia():
     _assert_example(
         "͵δϟδʹ",
         4094,
-        # "greek",  # TODO правила керея?
+        "greek",
         use="\N{MODIFIER LETTER PRIME}",
         fmt="unicode",
         modern=True,
@@ -126,11 +126,19 @@ def test_fr_wikipedia():
 
 
 def test_en_wikipedia_Sampi():
-    """https://en.wikipedia.org/wiki/Sampi"""
+    """https://en.wikipedia.org/wiki/Sampi
+
+    Check by Reliable sources (RS):
+    https://search.et.gr/el/simple-search/?selectYear=1911&documentNumber=332
+    Τεύχος: Α
+    Έτος: 1911
+    Αριθμός Φ.Ε.Κ.: 332
+    https://search.et.gr/el/fek/?fekId=639792
+    """
     _assert_example(
         "͵ΓϠΝʹ",
         3950,
-        # TODO: "greek",  # TODO правила керея?
+        "greek",
         use="\N{MODIFIER LETTER PRIME}",
         fmt="unicode",
         modern=True,
