@@ -8,7 +8,7 @@ from greek_numeral import *
 
 def _assert_source(en, **kwargs):
     g = GreekEncoder(**kwargs).cvt(en)
-    n = GreekDecoder(g).value
+    n = GreekDecoder().cvt(g)
     print(f"{en=:_} {g=} {n=:_} {(en==n)=}")
     assert en == n, f"{en=} {g=} {n=} {(en==n)=}"
 

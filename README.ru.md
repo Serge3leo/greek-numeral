@@ -26,7 +26,7 @@ $\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\mathstrut\text{͵αψια}}$
 
 ## Обратное преобразование
 ```
->>> print(greek_numeral.Decoder("μβ").value)
+>>> print(greek_numeral.Decoder().cvt("μβ"))
 42
 
 ```

@@ -7,7 +7,7 @@ from greek_numeral import *
 
 
 def _assert_example(eg, en, check="arabic", **kwargs):
-    n = GreekDecoder(eg).value
+    n = GreekDecoder().cvt(eg)
     # enc = GreekEncoder(n, use=kwargs.pop("use", None))
     g = GreekEncoder(**kwargs).cvt(n)
     print(f"{eg=} {en=} {n=} {g=} {(en==n)=} {(eg==g)=}")

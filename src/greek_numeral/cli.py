@@ -74,4 +74,4 @@ def dispatch(args):
             ).cvt(int(args.numeral))
         )
     else:
-        print(GreekDecoder(args.numeral).value)
+        print(GreekDecoder().cvt(args.numeral))

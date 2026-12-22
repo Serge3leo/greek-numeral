@@ -47,16 +47,3 @@ class GreekNotation(enum.StrEnum):
     _MYRIAD = enum.auto()
     MYRIAD = enum.auto()
     SIMPLE = enum.auto()
-
-
-class GreekParseError(ValueError):
-    def __init__(self, msg, parser):
-        super().__init__(
-            f"{msg} {parser._pos=} {parser._string[:parser._pos]=}"
-            f"\n\t{parser._string[parser._pos:]=}"
-            f"\n\t{parser.notation=} {parser._state=}"
-        )
-
-
-class GreekValueError(ValueError):
-    pass

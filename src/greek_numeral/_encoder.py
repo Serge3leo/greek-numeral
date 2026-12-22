@@ -5,7 +5,7 @@
 import functools
 import operator
 
-from ._common import *
+from ._common import GreekFormat, GreekNotation
 
 
 class GreekEncoder:
@@ -23,8 +23,9 @@ class GreekEncoder:
         Don't marking Greek numerals (for tables or equations);
 
     modern: bool = False, optional
-        Modern, for numbers up to 999, a _keraia_ (κεραία) is placed to the
-        upper right; for other cases, a _lower keraia_ is placed to the left;
+        Modern, for last digit of number up to ϡ (900), a _keraia_ (κεραία) is
+        placed to the upper right; for other cases, a _lower keraia_ is placed
+        to the left;
 
         Otherwise, mark by a horizontal bar above the numeral, as found in
         manuscripts or their printed editions;
@@ -36,6 +37,8 @@ class GreekEncoder:
     use: str, optional
         Alternative set of Greek digits, keraias or myriad for conversion.
 
+    Examples
+    --------
     Heiberg in Almagest use "εϟ" for digits 5 and 90 (default):
     >>> GreekEncoder("unicode", implicit=True).cvt(195)
     'ρϟε'
@@ -53,21 +56,27 @@ class GreekEncoder:
     >>> GreekEncoder('unicode', implicit=True, use="ϝς").cvt(266)
     'ςξϝ'
 
-    Exceptions
+    References
     ----------
-    GreekValueError(ValueError)
-        If number greater 10**10 - 1 for myriad notation or greater 10**6 - 1
-        for simple notation.
+    [1] Славятинская М. Н. Учебник древнегреческого языка. Изд. 2-е,
+        исправленное и дополненное. — М.: Филоматис, 2003, с. 504-506.
+    [2] Smyth, Herbert Weir (1920). "Part I: Letters, Sounds, Syllables,
+        Accent". A Greek Grammar for Colleges. Cambridge, Massachusetts:
+        American Book Co.  § 347-348
+        https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0007:smythp=347
+        https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0007:smythp=348
+    [3] Ptolemy, Almagest by Heiberg (publisher), 1898
+        https://commons.wikimedia.org/wiki/File:Almagest_Complete,_Heiberg.pdf
     """
 
     def __init__(
         self,
-        fmt=GreekFormat.LATEX,
-        notation=GreekNotation.MYRIAD,
-        implicit=False,
-        modern=False,
-        uppercase=False,
-        use=None,
+        fmt: GreekFormat = GreekFormat.LATEX,
+        notation: GreekNotation = GreekNotation.MYRIAD,
+        implicit: bool = False,
+        modern: bool = False,
+        uppercase: bool = False,
+        use: str | None = None,
     ):
         self.fmt = GreekFormat(fmt)
         self.notation = GreekNotation(notation)
@@ -212,7 +221,7 @@ class GreekEncoder:
         set(_encoder_commands) | {r"\text{", r"\overline{", r"\mathstrut"}
     )
 
-    def cvt(self, number, *, implicit=None):
+    def cvt(self, number: int, *, _implicit: bool | None = None) -> str:
         r"""Conversion integer to Greek numerals.
 
         Parameters
@@ -220,6 +229,22 @@ class GreekEncoder:
         number
             The integer to be converted into a Greek numeral is int(number).
 
+        _implicit
+            Internal argument.
+
+        Returns
+        -------
+        str
+            Result conversion.
+
+        Raises
+        ------
+        GreekValueError(ValueError)
+            If number greater 10**10 - 1 for myriad notation or greater 10**6 - 1
+            for simple notation.
+
+        Examples
+        --------
         Examples `use=",M'"` to replace "\N{GREEK LOWER NUMERAL SIGN}\N{GREEK
         CAPITAL LETTER MU}\N{GREEK NUMERAL SIGN}" with ",M'".
 
@@ -231,7 +256,7 @@ class GreekEncoder:
         >>> smpl.cvt(10**6)
         Traceback (most recent call last):
         ...
-        greek_numeral._common.GreekValueError: argument too large, greater 999_999...
+        greek_numeral._encoder.GreekValueError: argument too large, greater 999_999...
 
         >>> mrd = GreekEncoder(use=",M")
         >>> print(mrd.cvt(10**8))
@@ -241,7 +266,7 @@ class GreekEncoder:
         >>> print(mrd.cvt(10**10))
         Traceback (most recent call last):
         ...
-        greek_numeral._common.GreekValueError: argument too large, greater 9_999_999_999...
+        greek_numeral._encoder.GreekValueError: argument too large, greater 9_999_999_999...
 
         >>> dphnt = GreekEncoder("unicode", "diophantus", use=",", implicit=True)
         >>> dphnt.cvt(5875_7175_0269)
@@ -252,14 +277,14 @@ class GreekEncoder:
         >>> zdphnt.cvt(10**63)
         ',α.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊'
         """
-        if implicit is None:
-            implicit = self.implicit
+        if _implicit is None:
+            _implicit = self.implicit
         if self.notation == GreekNotation.SIMPLE or number < 10_000:
             return self._cvt_segment(
                 number,
                 6,
                 "999_999",
-                implicit=implicit,
+                implicit=_implicit,
                 uppercase=self.uppercase,
                 zero=self.zero,
             )
@@ -269,7 +294,7 @@ class GreekEncoder:
                 nlow,
                 4,
                 "INTERNAL ERROR",
-                implicit=implicit,
+                implicit=_implicit,
                 uppercase=self.uppercase,
                 zero="",
             )
@@ -300,11 +325,11 @@ class GreekEncoder:
             nlow,
             4,
             "INTERNAL ERROR",
-            implicit=implicit,
+            implicit=_implicit,
             uppercase=self.uppercase,
             zero=self.zero,
         )
-        high = self.cvt(nhigh, implicit=(self.modern or implicit))
+        high = self.cvt(nhigh, _implicit=(self.modern or _implicit))
         return high + self.diophantus_sep + low
 
     _encoder_commands = tuple(
@@ -319,3 +344,7 @@ class GreekEncoder:
             r"\mathrm{",
         }
     )
+
+
+class GreekValueError(ValueError):
+    pass
