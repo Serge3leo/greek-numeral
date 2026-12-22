@@ -1,5 +1,11 @@
 <a href="https://colab.research.google.com/github/Serge3leo/greek-numeral/blob/main/docs/Compatibility_IPYNB.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 
+URL: https://colab.research.google.com/github/Serge3leo/greek-numeral/blob/main/docs/Compatibility_IPYNB.ipynb
+
+[Open in nbviewer.org](https://nbviewer.org/github/Serge3leo/greek-numeral/blob/main/docs/Compatibility_IPYNB.ipynb)
+
+URL: https://nbviewer.org/github/Serge3leo/greek-numeral/blob/main/docs/Compatibility_IPYNB.ipynb
+
 # Check compatibility LaTeX & Unicode
 
 
