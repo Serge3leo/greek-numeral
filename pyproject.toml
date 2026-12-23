@@ -1,6 +1,6 @@
 [project]
 name = "greek-numeral"
-version = "0.4.1"
+version = "0.4.0"
 description = "Converting standard Arabic numerals to Greek numerals (or vice versa)"
 readme = "README.md"
 authors = [
@@ -47,6 +47,7 @@ build-backend = "uv_build"
 dev = [
     "cli-test-helpers>=4.2.0",
     "coverage>=7.18.0",
+    "matplotlib>=3.11.2",
     "nbmake>=1.5.5",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",

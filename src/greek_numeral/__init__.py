@@ -34,7 +34,7 @@ __all__ = [
     "GreekParseError",
     "GreekValueError",
 ]
-__date__ = "22 December 2026"
+__date__ = "23 December 2026 05:01"
 # TODO: __version__ = "$Revision: 0 $"
 __author__ = "Serguei E. Leontiev (leo@sai.msu.ru)"
 
