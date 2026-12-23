@@ -55,9 +55,6 @@ $\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\text{͵θϡϟθ}}$
 ## Check `\mathstrut`
 $\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\mathstrut\text{͵θϡϟθ}}$
 
-## Check `\vphantom{(}`
-$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\vphantom{(}\text{͵θϡϟθ}}$
-
 ## Check `^{{}^{{}^{}}}`
 $\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\text{͵θϡϟθ}^{{}^{{}^{}}}}$
 
