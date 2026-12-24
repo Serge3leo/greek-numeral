@@ -5,6 +5,7 @@
 
 import pytest
 
+import greek_numeral
 from greek_numeral import *
 
 
@@ -117,33 +118,49 @@ def test_complex():
     assert (
         GreekEncoder().cvt(10800)
         == r"\overset{\text{α}}{\mathrm{"
-        + GreekEncoder.myriad
-        + r"}}\overline{\mathstrut\text{ω}}"
+        + GreekEncoder._myriad_latex
+        + r"}}\overline{\text{ω}^{{}^{{}^{}}}}"
     )
     assert (
         GreekEncoder(uppercase=True).cvt(10800)
         == r"\overset{\text{α}}{\mathrm{"
-        + GreekEncoder.myriad
-        + r"}}\overline{\mathstrut\text{Ω}}"
+        + GreekEncoder._myriad_latex
+        + r"}}\overline{\text{Ω}^{{}^{{}^{}}}}"
     )
-    assert GreekEncoder("unicode").cvt(10800) == "α\N{GREEK CAPITAL LETTER MU}ω̅"
+    assert GreekEncoder("unicode").cvt(10800) == "α\N{GREEK CAPITAL LETTER MU}ω̄"
     assert (
         GreekEncoder("unicode", uppercase=True).cvt(10800)
-        == "α\N{GREEK CAPITAL LETTER MU}Ω̅"
+        == "α\N{GREEK CAPITAL LETTER MU}Ω̄"
     )
 
-    assert GreekEncoder().cvt(1917) == r"\overline{\mathstrut\text{͵αϡιζ}}"
+    assert GreekEncoder().cvt(1917) == r"\overline{\text{͵αϡιζ}^{{}^{{}^{}}}}"
     assert (
-        GreekEncoder(uppercase=True).cvt(1917) == r"\overline{\mathstrut\text{͵ΑϠΙΖ}}"
+        GreekEncoder(uppercase=True).cvt(1917)
+        == r"\overline{\text{͵ΑϠΙΖ}^{{}^{{}^{}}}}"
     )
-    assert GreekEncoder("unicode").cvt(1917) == "͵α︦ϡ︦ι︦ζ"
-    assert GreekEncoder("unicode", uppercase=True).cvt(1917) == "͵Α︦Ϡ︦Ι︦Ζ"
+    assert GreekEncoder("unicode").cvt(1917) == "͵α︥ϡ︦ι︦ζ︤"
+    assert GreekEncoder("unicode", uppercase=True).cvt(1917) == "͵Α︥Ϡ︦Ι︦Ζ︤"
     assert GreekEncoder("unicode", implicit=True).cvt(1917) == "͵αϡιζ"
 
     assert (
         GreekEncoder("unicode").cvt(1234_5678)
-        == "͵ασλδ\N{GREEK CAPITAL LETTER MU}͵ε︦χ︦ο︦η"
+        == "͵ασλδ\N{GREEK CAPITAL LETTER MU}͵ε︥χ︦ο︦η︤"
     )
     assert (
-        GreekEncoder("unicode", "diophantus").cvt(1234_5678_9012) == "͵α︦σ︦λ︦δ.͵ε︦χ︦ο︦η.͵θ︦ι︦β"
+        GreekEncoder("unicode", "diophantus").cvt(1234_5678_9012) == "͵α︥σ︦λ︦δ︤.͵ε︥χ︦ο︦η︤.͵θ︥ι︦β︤"
     )
+
+
+def test_unicode_combining_overline():
+    egrc = greek_numeral.Encoder("unicode", implicit=True)
+    dgrc = greek_numeral.Decoder()
+    n = 191711
+    g = egrc.cvt(n)
+    for lf in (
+        greek_numeral._encoder.combining_overline,
+        greek_numeral._encoder.conjoining_macron,
+    ):
+        print(f"{lf=}")
+        o = lf(g)
+        assert len(o) == 2 * len(g)
+        assert dgrc.cvt(g) == dgrc.cvt(o)

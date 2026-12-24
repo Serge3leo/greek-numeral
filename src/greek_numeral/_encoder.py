@@ -87,9 +87,6 @@ class GreekEncoder:
             self._patch_tables(use)
 
     _encoder_commands = ()
-    # TODO: _overlineN = "\N{COMBINING OVERLINE}"  # Bug(?) in macOS Terminal
-    _overlineN = "\N{COMBINING CONJOINING MACRON}"
-    _overline1 = "\N{COMBINING OVERLINE}"
     _myriad_tuple = ("\N{GREEK CAPITAL LETTER MU}", "M")
     _low_keraia_tuple = ("\N{GREEK LOWER NUMERAL SIGN}", ",")
     _keraia_tuple = (
@@ -144,6 +141,7 @@ class GreekEncoder:
         assert len(_d) == 10 and _d[0] == ("",), f"{len(_d)=} {_d[0]=}"
 
     myriad = _myriad_tuple[0]
+    _myriad_latex = "\N{LATIN CAPITAL LETTER M}"  # FIXME
     _myriad_mathml = f"&#{ord(myriad)};"
     low_keraia = _low_keraia_tuple[0]
     keraia = _keraia_tuple[0]
@@ -184,13 +182,6 @@ class GreekEncoder:
                 self.digits[p] = list(self.digits[p])
                 self.digits[p][d] = u
 
-    def _unicode_overline(self, u):
-        if u and u[0] == self.low_keraia:
-            return u[0] + self._unicode_overline(u[1:])
-        if 1 < len(u):
-            return self._overlineN.join(u)
-        return u + self._overline1 if u else u
-
     def _cvt_segment(self, number, maxlen, maxnum, implicit, uppercase, zero):
         if not number:
             return zero
@@ -212,13 +203,25 @@ class GreekEncoder:
         if self.fmt == GreekFormat.LATEX:
             res = r"\text{" + res + r"}"
             if not self.modern and not implicit:
-                res = r"\overline{\mathstrut" + res + r"}"
+                res = self.latex_overline(res)
+        elif self.fmt == GreekFormat.MATHML:
+            res = "<mn>" + res + "</mn>"
+            if not self.modern and not implicit:
+                res = self.mathml_overline(res)
         elif not self.modern and not implicit:
-            res = self._unicode_overline(res)
+            res = self.unicode_overline(res)
         return res
 
     _encoder_commands = tuple(
-        set(_encoder_commands) | {r"\text{", r"\overline{", r"\mathstrut"}
+        set(_encoder_commands)
+        | {
+            r"\text{",
+            r"\overline{",
+            r"\mathstrut",
+            "<mover accent='false'>",
+            "mover>",
+            "<mo>&macr;</mo>",
+        }
     )
 
     def cvt(self, number: int, *, _implicit: bool | None = None) -> str:
@@ -262,7 +265,7 @@ class GreekEncoder:
         >>> print(mrd.cvt(10**8))
         \overset{\text{,ι}}{\mathrm{M}}
         >>> print(mrd.cvt(10**10 - 1))
-        \overset{\text{,ϡ,ϟ,θϡϟθ}}{\mathrm{M}}\overline{\mathstrut\text{,θϡϟθ}}
+        \overset{\text{,ϡ,ϟ,θϡϟθ}}{\mathrm{M}}\overline{\text{,θϡϟθ}^{{}^{{}^{}}}}
         >>> print(mrd.cvt(10**10))
         Traceback (most recent call last):
         ...
@@ -316,11 +319,11 @@ class GreekEncoder:
                     + high
                     + "</mn><!--"
                     + self.myriad
-                    + "--></mover><mn>"
+                    + "--></mover>"
                     + low
-                    + "</mn></math>"
+                    + "</math>"
                 )
-            return r"\overset{" + high + r"}{\mathrm{" + self.myriad + "}}" + low
+            return r"\overset{" + high + r"}{\mathrm{" + self._myriad_latex + "}}" + low
         low = self._cvt_segment(
             nlow,
             4,
@@ -335,15 +338,45 @@ class GreekEncoder:
     _encoder_commands = tuple(
         set(_encoder_commands)
         | {
-            "<math><mover><mn>",
-            "</mn><mn>",
-            "</mn><!--",
-            "--></mover><mn>",
-            "</mn></math>",
+            "math>",
+            "mover>",
+            "mn>",
             r"\overset{",
             r"\mathrm{",
         }
     )
+
+    def latex_overline(self, u: str) -> str:
+        return r"\overline{" + u + r"^{{}^{{}^{}}}}"
+
+    _encoder_commands = tuple(set(_encoder_commands) | {r"\overline{"})
+
+    def mathml_overline(self, u: str) -> str:
+        return "<mover accent='false'>" + u + "<mo>&macr;</mo></mover>"
+
+    _encoder_commands = tuple(
+        set(_encoder_commands) | {"<mover accent='false'>", "<mo>&macr;</mo></mover>"}
+    )
+
+    def unicode_overline(self, u: str) -> str:
+        if u[:1] == self.low_keraia:
+            return u[0] + self.unicode_overline(u[1:])
+        return conjoining_macron(u)
+
+
+def combining_overline(u: str) -> str:
+    return "".join(c + "\N{COMBINING OVERLINE}" for c in u)
+
+
+def conjoining_macron(u: str) -> str:
+    if len(u) > 1:
+        return (
+            u[0]
+            + "\N{COMBINING MACRON RIGHT HALF}"
+            + "\N{COMBINING CONJOINING MACRON}".join(u[1:])
+            + "\N{COMBINING MACRON LEFT HALF}"
+        )
+    return u + "\N{COMBINING MACRON}" if u else u
 
 
 class GreekValueError(ValueError):
