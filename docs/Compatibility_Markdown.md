@@ -1,25 +1,45 @@
 # Check compatibility LaTeX & Unicode
+```python
+s = chk_latex("M")
+print(s)
+Math(s)
+```
+$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\text{͵αθϡϟθ}}$$
+```python
+s = chk_latex("M", pre=r"\mathstrut")
+print(s)
+Math(s)
+```
+$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\mathstrut\text{͵αθϡϟθ}}$$
+```python
+s = chk_latex("M", pre=r"\vphantom{(}")
+print(s)
+Math(s)
+```
+$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\vphantom{(}\text{͵αθϡϟθ}}$$
+```python
+s = chk_latex("M", post="^{{}^{{}^{}}}")
+print(s)
+Math(s)
+```
+$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\text{͵αθϡϟθ}^{{}^{{}^{}}}}$$
+```python
+s = chk_latex(myriad)
+print(f"{unicodedata.name(myriad)=}")
+print(s)
+Math(s)
+```
+$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{Μ}}\overline{\text{͵αθϡϟθ}}$$
+```python
+chk_unicode(combining_overline)
+```
 
-    c̅o̅m̅b̅i̅n̅i̅n̅g̅_̅o̅v̅e̅r̅l̅i̅n̅e̅
-    c︦o︦n︦j︦o︦i︦n︦i︦n︦g︦_︦o︦v︦e︦r︦l︦i︦n︦e
+͵ϡ͵ϟ͵θϡϟθΜ͵α̅θ̅ϡ̅ϟ̅θ̅
 
-## Check `\text` font metrics
-$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\text{͵θϡϟθ}}$
+```python
+chk_unicode(conjoining_overline)
+```
 
-## Check `\mathstrut`
-$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\mathstrut\text{͵θϡϟθ}}$
+͵ϡ͵ϟ͵θϡϟθΜ͵α︥θ︦ϡ︦ϟ︦θ︤
 
-## Check `\vphantom{(}`
-$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\vphantom{(}\text{͵θϡϟθ}}$
-
-## Check `^{{}^{{}^{}}}`
-$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\text{͵θϡϟθ}^{{}^{{}^{}}}}$
-
-## Check `\mathrm{MU}`
-$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{Μ}}\overline{\text{͵θϡϟθ}}$
-
-## Check `\N{COMBINING OVERLINE}`
-    '͵ϡ͵ϟ͵θϡϟθΜ͵θ̅ϡ̅ϟ̅θ̅'
-
-## Check `\N{COMBINING CONJOINING MACRON}`
-    '͵ϡ͵ϟ͵θϡϟθΜ͵θ︦ϡ︦ϟ︦θ'
+End of markdown.

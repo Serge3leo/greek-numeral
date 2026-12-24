@@ -13,16 +13,16 @@
 ```
 >>> import greek_numeral
 >>> print(greek_numeral.Encoder().cvt(191711))
-\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\mathstrut\text{͵αψια}}
+\overset{\text{ιθ}}{\mathrm{M}}\overline{\text{͵αψια}^{{}^{{}^{}}}}
 >>> print(greek_numeral.Encoder("mathml").cvt(191711))
-<math><mover><mn>&#924;</mn><mn>ιθ</mn><!--Μ--></mover><mn>͵α︦ψ︦ι︦α</mn></math>
+<math><mover><mn>&#924;</mn><mn><mn>ιθ</mn></mn><!--Μ--></mover><mover accent='false'><mn>͵αψια</mn><mo>&macr;</mo></mover></math>
 >>> print(greek_numeral.Encoder("unicode").cvt(191711))
-ιθΜ͵α︦ψ︦ι︦α
+ιθΜ͵α︥ψ︦ι︦α︤
 
 ```
 
 Вид LaTeX результата:
-$\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\mathstrut\text{͵αψια}}$
+$\overset{\text{ιθ}}{\mathrm{M}}\overline{\text{͵αψια}^{{}^{{}^{}}}}$
 
 ## Обратное преобразование
 ```
@@ -35,7 +35,7 @@ $\overset{\text{ιθ}}{\mathrm{Μ}}\overline{\mathstrut\text{͵αψια}}$
 ## Прямое преобразование
 ```
 $ greek-numeral 191711
-ιθΜ͵α︦ψ︦ι︦α
+ιθΜ͵α︥ψ︦ι︦α︤
 ```
 
 ## Обратное преобразование
