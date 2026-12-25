@@ -91,6 +91,7 @@ def test_diophantus():
     )
 
 
+@pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_10000():
     for n, g in [
         ("simple", "\N{GREEK LOWER NUMERAL SIGN}\N{GREEK SMALL LETTER IOTA}"),
@@ -102,6 +103,7 @@ def test_10000():
         assert result.stdout == f"{g}{os.linesep}"
 
 
+@pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_modern():
     for m, f, g in [
         ("", "", "αΜ͵α"),
