@@ -17,7 +17,7 @@
 >>> print(greek_numeral.Encoder("mathml").cvt(191711))
 <math><mover><mn>&#924;</mn><mn><mn>ιθ</mn></mn><!--Μ--></mover><mover accent='false'><mn>͵αψια</mn><mo>&macr;</mo></mover></math>
 >>> print(greek_numeral.Encoder("unicode").cvt(191711))
-ιθΜ͵α︥ψ︦ι︦α︤
+ιθΜ͵αψιαʹ
 
 ```
 
@@ -35,7 +35,7 @@ $\overset{\text{ιθ}}{\mathrm{M}}\overline{\text{͵αψια}^{{}^{{}^{}}}}$
 ## Прямое преобразование
 ```
 $ greek-numeral 191711
-ιθΜ͵α︥ψ︦ι︦α︤
+ιθΜ͵αψιαʹ
 ```
 
 ## Обратное преобразование

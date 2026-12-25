@@ -226,3 +226,13 @@ __marimo__/
 
 # vim files
 *.swp
+
+# Node.js for @webc.site/math-marked
+node_modules/
+package-lock.json
+package.json
+
+# Example preview files
+preview-*.html
+preview-*.md
+preview-*.svg
