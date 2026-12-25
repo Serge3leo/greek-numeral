@@ -1,45 +1,85 @@
 # Check compatibility LaTeX & Unicode
 ```python
+Math(greek_numeral.Encoder(notation="simple").cvt(123996))
+```
+$$\overline{\text{͵ρ͵κ͵γϡϟϛ}^{{}^{{}^{}}}}$$
+```python
+Math(
+    greek_numeral.Encoder(
+        use="\N{GREEK SMALL LETTER DIGAMMA}ϙ\N{GREEK SMALL LETTER ARCHAIC SAMPI}"
+    ).cvt(19961996)
+)
+```
+$$\overset{\text{͵αͳϙϝ}}{\mathrm{M}}\overline{\text{͵αͳϙϝ}^{{}^{{}^{}}}}$$
+```python
 s = chk_latex("M")
 print(s)
 Math(s)
 ```
-$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\text{͵αθϡϟθ}}$$
+$$\overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{M}}\overline{\text{͵αͳϙϝ}}$$
 ```python
 s = chk_latex("M", pre=r"\mathstrut")
 print(s)
 Math(s)
 ```
-$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\mathstrut\text{͵αθϡϟθ}}$$
+$$\overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{M}}\overline{\mathstrut\text{͵αͳϙϝ}}$$
 ```python
 s = chk_latex("M", pre=r"\vphantom{(}")
 print(s)
 Math(s)
 ```
-$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\vphantom{(}\text{͵αθϡϟθ}}$$
+$$\overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{M}}\overline{\vphantom{(}\text{͵αͳϙϝ}}$$
 ```python
 s = chk_latex("M", post="^{{}^{{}^{}}}")
 print(s)
 Math(s)
 ```
-$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{M}}\overline{\text{͵αθϡϟθ}^{{}^{{}^{}}}}$$
+$$\overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{M}}\overline{\text{͵αͳϙϝ}^{{}^{{}^{}}}}$$
 ```python
 s = chk_latex(myriad)
 print(f"{unicodedata.name(myriad)=}")
 print(s)
 Math(s)
 ```
-$$\overset{\text{͵ϡ͵ϟ͵θϡϟθ}}{\mathrm{Μ}}\overline{\text{͵αθϡϟθ}}$$
+$$\overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{Μ}}\overline{\text{͵αͳϙϝ}}$$
+```python
+greek_numeral.Encoder("unicode", "simple", modern=False).cvt(123996)
+```
+
+͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤
+
+```python
+greek_numeral.Encoder(
+    "unicode",
+    modern=False,
+    use="\N{GREEK SMALL LETTER DIGAMMA}ϙ\N{GREEK SMALL LETTER ARCHAIC SAMPI}",
+).cvt(19961996)
+```
+
+͵αͳϙϝΜ͵α︥ͳ︦ϙ︦ϝ︤
+
+```python
+combining_overline(simple)
+```
+
+͵ρ̅͵̅κ̅͵̅γ̅ϡ̅ϟ̅ϛ̅
+
 ```python
 chk_unicode(combining_overline)
 ```
 
-͵ϡ͵ϟ͵θϡϟθΜ͵α̅θ̅ϡ̅ϟ̅θ̅
+͵ͳ͵ϙ͵ϝϡϟθΜ͵α̅ͳ̅ϙ̅ϝ̅
 
 ```python
-chk_unicode(conjoining_overline)
+conjoining_macron(simple)
 ```
 
-͵ϡ͵ϟ͵θϡϟθΜ͵α︥θ︦ϡ︦ϟ︦θ︤
+͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤
+
+```python
+chk_unicode(conjoining_macron)
+```
+
+͵ͳ͵ϙ͵ϝϡϟθΜ͵α︥ͳ︦ϙ︦ϝ︤
 
 End of markdown.

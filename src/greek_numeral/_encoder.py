@@ -22,13 +22,14 @@ class GreekEncoder:
     implicit: bool = False, optional
         Don't marking Greek numerals (for tables or equations);
 
-    modern: bool = False, optional
+    modern: bool, optional
         Modern, for last digit of number up to ϡ (900), a _keraia_ (κεραία) is
         placed to the upper right; for other cases, a _lower keraia_ is placed
-        to the left;
+        to the left (default for "unicode");
 
         Otherwise, mark by a horizontal bar above the numeral, as found in
-        manuscripts or their printed editions;
+        manuscripts or their printed editions (default for "latex" or
+        "mathml");
 
     uppercase: bool = False, optional
         Use uppercase Greek digits/letters (for Myriad notation — only for
@@ -74,14 +75,17 @@ class GreekEncoder:
         fmt: GreekFormat = GreekFormat.LATEX,
         notation: GreekNotation = GreekNotation.MYRIAD,
         implicit: bool = False,
-        modern: bool = False,
+        modern: bool | None = None,
         uppercase: bool = False,
         use: str | None = None,
     ):
         self.fmt = GreekFormat(fmt)
         self.notation = GreekNotation(notation)
         self.implicit = implicit
-        self.modern = modern
+        if modern is None:
+            self.modern = self.fmt == GreekFormat.UNICODE
+        else:
+            self.modern = modern
         self.uppercase = uppercase
         if use:
             self._patch_tables(use)

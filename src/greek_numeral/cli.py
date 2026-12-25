@@ -28,7 +28,7 @@ def parse_arguments():
         "-n",
         "--notation",
         default="myriad",
-        choices=["myriad", "diophantus"],
+        choices=["diophantus", "myriad", "simple"],
         help="Numeral notation",
     )
     parser.add_argument(
@@ -48,7 +48,11 @@ def parse_arguments():
         help="Implicit number ending (for tables or formulas)",
     )
     parser.add_argument(
-        "-m", "--modern", action="store_true", help="Modern numeral notation"
+        "-m",
+        "--modern",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Modern numeral notation (default for unicode format)",
     )
     parser.add_argument(
         "-u", "--use", help="Choice Greek digits variants (Unicode symbols)"

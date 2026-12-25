@@ -7,6 +7,9 @@ on:  # yamllint disable-line rule:truthy
   pull_request:
     branches: ['*']
 
+env:
+  PYTHONIOENCODING: "utf-8"  # FIXME: set only for Windows
+
 jobs:
   build:
     strategy:

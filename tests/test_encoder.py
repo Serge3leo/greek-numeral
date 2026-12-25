@@ -127,10 +127,13 @@ def test_complex():
         + GreekEncoder._myriad_latex
         + r"}}\overline{\text{Ω}^{{}^{{}^{}}}}"
     )
-    assert GreekEncoder("unicode").cvt(10800) == "α\N{GREEK CAPITAL LETTER MU}ω̄"
+    assert (
+        GreekEncoder("unicode").cvt(10800)
+        == "α\N{GREEK CAPITAL LETTER MU}ω\N{GREEK NUMERAL SIGN}"
+    )
     assert (
         GreekEncoder("unicode", uppercase=True).cvt(10800)
-        == "α\N{GREEK CAPITAL LETTER MU}Ω̄"
+        == "α\N{GREEK CAPITAL LETTER MU}Ω\N{GREEK NUMERAL SIGN}"
     )
 
     assert GreekEncoder().cvt(1917) == r"\overline{\text{͵αϡιζ}^{{}^{{}^{}}}}"
@@ -138,16 +141,25 @@ def test_complex():
         GreekEncoder(uppercase=True).cvt(1917)
         == r"\overline{\text{͵ΑϠΙΖ}^{{}^{{}^{}}}}"
     )
-    assert GreekEncoder("unicode").cvt(1917) == "͵α︥ϡ︦ι︦ζ︤"
-    assert GreekEncoder("unicode", uppercase=True).cvt(1917) == "͵Α︥Ϡ︦Ι︦Ζ︤"
-    assert GreekEncoder("unicode", implicit=True).cvt(1917) == "͵αϡιζ"
+    assert (
+        GreekEncoder("unicode").cvt(1917)
+        == "\N{GREEK LOWER NUMERAL SIGN}αϡιζ\N{GREEK NUMERAL SIGN}"
+    )
+    assert (
+        GreekEncoder("unicode", uppercase=True).cvt(1917)
+        == "\N{GREEK LOWER NUMERAL SIGN}ΑϠΙΖ\N{GREEK NUMERAL SIGN}"
+    )
+    assert (
+        GreekEncoder("unicode", implicit=True).cvt(1917)
+        == "\N{GREEK LOWER NUMERAL SIGN}αϡιζ"
+    )
 
     assert (
         GreekEncoder("unicode").cvt(1234_5678)
-        == "͵ασλδ\N{GREEK CAPITAL LETTER MU}͵ε︥χ︦ο︦η︤"
+        == "͵ασλδ\N{GREEK CAPITAL LETTER MU}\N{GREEK LOWER NUMERAL SIGN}εχοη\N{GREEK NUMERAL SIGN}"
     )
     assert (
-        GreekEncoder("unicode", "diophantus").cvt(1234_5678_9012) == "͵α︥σ︦λ︦δ︤.͵ε︥χ︦ο︦η︤.͵θ︥ι︦β︤"
+        GreekEncoder("unicode", "diophantus").cvt(1234_5678_9012) == "͵ασλδ.͵εχοη.͵θιβʹ"
     )
 
 
