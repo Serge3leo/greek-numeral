@@ -7,7 +7,6 @@ import importlib
 import importlib.metadata
 import os
 import shutil
-import sys
 import unittest.mock
 
 import pytest
@@ -71,7 +70,6 @@ def test_numeral_action():
     assert args.numeral == "1917"
 
 
-@pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_myriad():
     result = shell("greek-numeral -U 25101917")
     assert result.exit_code == 0
@@ -81,7 +79,6 @@ def test_myriad():
     )
 
 
-@pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_diophantus():
     result = shell("greek-numeral -n diophantus 7111917")
     assert result.exit_code == 0
@@ -91,7 +88,6 @@ def test_diophantus():
     )
 
 
-@pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_10000():
     for n, g in [
         ("simple", "\N{GREEK LOWER NUMERAL SIGN}\N{GREEK SMALL LETTER IOTA}"),
@@ -103,7 +99,6 @@ def test_10000():
         assert result.stdout == f"{g}{os.linesep}"
 
 
-@pytest.mark.xfail(sys.platform.startswith("win32"), reason="CLI Windows & Unicode")
 def test_modern():
     for m, f, g in [
         ("", "", "αΜ͵α"),
