@@ -17,7 +17,7 @@ of the expression using three nested empty superscripts:
 2. `\vphantom{(}\text{θϡϟθ}`;
 3. `\text{͵αθϡϟθ}^{{}^{{}^{}}}`.
 
-Compativility table:
+Compatibility table:
 
 | Enviroment             | Font metrics `\text` | `\mathstrut` | `\vphantom{(}` | `^{{}^{{}^{}}}` | `\mathrm{MU}` |
 | ---------------------- | -------------------- | ------------ | -------------- | --------------- | ------------- |
@@ -50,7 +50,7 @@ Unicode 5.1 (2008) defines three symbols for this purpose:
 `\N{COMBINING CONJOINING MACRON}` (after the middle letters),
 and `\N{COMBINING MACRON LEFT HALF}` (after the last letter).
 
-Compativility table:
+Compatibility table:
 
 | Enviroment         | `\N{COMBINING OVERLINE}` | `\N{COMBINING CONJOINING MACRON}` |
 | ------------------ | ------------------------ | --------------------------------- |
@@ -484,7 +484,7 @@ print("End of Wikipedia.")
 
 
 ```python
-with open(preview_md, "w") as fo:
+with open(preview_md, "w", encoding="utf-8") as fo:
     print("# Check compatibility LaTeX & Unicode", file=fo)
     for n in range(latex_start, latex_end):
         print(f"```python\n{_ih[n]}\n```", file=fo)
@@ -496,7 +496,7 @@ with open(preview_md, "w") as fo:
 
     print("End of markdown.", file=fo)
 
-with open(preview_md) as fi:
+with open(preview_md, encoding="utf-8") as fi:
     print(fi.read())
 ```
 
