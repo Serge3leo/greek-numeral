@@ -235,4 +235,5 @@ package.json
 # Example preview files
 preview-*.html
 preview-*.md
+preview-*.pdf
 preview-*.svg

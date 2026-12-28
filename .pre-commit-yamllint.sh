@@ -6,4 +6,4 @@ for f in "$@" ; do
          printf "${f}\0"
          ;;
     esac
-done | xargs -0 yamllint
+done | xargs -0 uv run yamllint

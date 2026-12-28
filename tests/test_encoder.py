@@ -9,16 +9,58 @@ import greek_numeral
 from greek_numeral import *
 
 
-def test_10k_to_greek():
-    enc = GreekEncoder("unicode", implicit=True)
-    assert enc.cvt(1) == "α"
-    assert (
-        enc.cvt(2345) == "\N{GREEK LOWER NUMERAL SIGN}βτμ\N{GREEK SMALL LETTER EPSILON}"
-    )
-    assert enc.cvt(6000) == "\N{GREEK LOWER NUMERAL SIGN}\N{GREEK SMALL LETTER STIGMA}"
-    assert enc.cvt(708) == "ψη"
-    assert enc.cvt(90) == "ϟ"
-    assert enc.cvt(9999) == "͵θϡϟθ"
+@pytest.mark.parametrize(
+    "arabic, greek",
+    [
+        (0, ""),
+        (1, "α"),
+        (2345, "\N{GREEK LOWER NUMERAL SIGN}βτμ\N{GREEK SMALL LETTER EPSILON}"),
+        (6000, "\N{GREEK LOWER NUMERAL SIGN}\N{GREEK SMALL LETTER STIGMA}"),
+        (708, "ψη"),
+        (90, "ϟ"),
+        (9999, "͵θϡϟθ"),
+    ],
+)
+def test_10k_to_greek(arabic, greek):
+    assert GreekEncoder("unicode", implicit=True).cvt(arabic) == greek
+
+
+@pytest.mark.parametrize(
+    "fn, chr1, chrs",
+    [
+        (greek_numeral._encoder.combining_overline, "\N{COMBINING OVERLINE}", None),
+        (
+            greek_numeral._encoder.conjoining_macron,
+            "\N{COMBINING MACRON}",
+            "\N{COMBINING CONJOINING MACRON}",
+        ),
+        (
+            greek_numeral._encoder.hybrid_conjoining_macron,
+            "\N{COMBINING MACRON}",
+            (
+                "\N{COMBINING MACRON LEFT HALF}",
+                "\N{COMBINING CONJOINING MACRON}",
+                "\N{COMBINING MACRON RIGHT HALF}",
+            ),
+        ),
+    ],
+)
+def test_overline(fn, chr1, chrs):
+    if chrs is None:
+        chrs = chr1
+    if not isinstance(chrs, tuple):
+        chrs = (chrs, chrs, chrs)
+
+    class chrGreekEncoder(GreekEncoder):
+        def unicode_overline(self, u: str) -> str:
+            return fn(u, self.low_keraia)
+
+    ccvt = chrGreekEncoder("unicode", modern=False).cvt
+    assert ccvt(0) == ""
+    assert ccvt(1) == "α" + chr1
+    assert ccvt(1000) == "\N{GREEK LOWER NUMERAL SIGN}" + "α" + chr1
+    assert ccvt(708) == "ψ" + chrs[0] + "η" + chrs[-1]
+    assert ccvt(444) == "υ" + chrs[0] + "μ" + chrs[1] + "δ" + chrs[2]
 
 
 def test_exception():

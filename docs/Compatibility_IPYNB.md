@@ -19,26 +19,27 @@ of the expression using three nested empty superscripts:
 
 Compatibility table:
 
-| Enviroment             | Font metrics `\text` | `\mathstrut` | `\vphantom{(}` | `^{{}^{{}^{}}}` | `\mathrm{MU}` |
-| ---------------------- | -------------------- | ------------ | -------------- | --------------- | ------------- |
-| Codespaces, .ipynb     | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| Codespaces, .md        | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| Colab, .ipynb          | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| GitHub, .ipynb         | ☑️ Passable          | ✅ Ok         | ✅ Ok           | ✅ Ok            | ✅ Ok          |
-| GitHub, .md            | ☑️ Passable          | ✅ Ok         | ❌ Fail         | ✅ Ok            | ✅ Ok          |
-| Jupyter, .ipynb        | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| Jupyter, .md           | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| math.stackexchange.com | ✅ Ok                 | ✅ Ok         | ✅ Ok           | ✅ Ok            | ✅ Ok          |
-| Matplotlib             | ✅ Ok                 | ❌ Fail       | ❌ Fail         | ✅ Ok            | ✅ Ok          |
-| nbviewer, .ipynb       | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| Obsidian, .md          | ✅ Ok                 | ✅ Ok         | ✅ Ok           | ✅ Ok            | ✅ Ok          |
-| pandoc, mathjax        | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| pandoc, mathml         | ✅ Ok                 | ❌ Fail       | ❌ Fail         | ✅ Ok            | ✅ Ok          |
-| PyPI, README.md        | ✅ Ok                 | ✅ Ok         | ✅ Ok           | ✅ Ok            | ✅ Ok          |
-| VS Code, .ipynb        | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| VS Code, .md           | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
-| Wikipedia, `<math>`    | ✅ Ok                 | ❌ Fail       | ✅ Ok           | ✅ Ok            | ❌ Fail        |
-| @webc.site/math-marked | ✅ Ok                 | ❌ Fail       | ❌ Fail         | ✅ Ok            | ✅ Ok          |
+| Enviroment                       | Font metrics `\text` | `\mathstrut` | `\vphantom{(}` | `^{{}^{{}^{}}}` | `\mathrm{MU}` |
+| -------------------------------- | -------------------- | ------------ | -------------- | --------------- | ------------- |
+| Codespaces, .ipynb               | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| Codespaces, .md                  | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| Colab, .ipynb                    | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| GitHub, .ipynb                   | ☑️ Passable          | ✅ Ok         | ✅ Ok           | ✅ Ok            | ✅ Ok          |
+| GitHub, .md                      | ☑️ Passable          | ✅ Ok         | ❌ Fail         | ✅ Ok            | ✅ Ok          |
+| Jupyter, .ipynb                  | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| Jupyter, .md                     | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| math.stackexchange.com           | ✅ Ok                 | ✅ Ok         | ✅ Ok           | ✅ Ok            | ✅ Ok          |
+| Matplotlib                       | ✅ Ok                 | ❌ Fail       | ❌ Fail         | ✅ Ok            | ✅ Ok          |
+| nbviewer, .ipynb                 | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| Obsidian, .md                    | ✅ Ok                 | ✅ Ok         | ✅ Ok           | ✅ Ok            | ✅ Ok          |
+| pandoc, lualatex,<br/>Noto Sans  | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| pandoc, mathjax                  | ✅ Ok                 | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| pandoc, mathml                   | ✅ Ok                 | ❌ Fail       | ❌ Fail         | ✅ Ok            | ✅ Ok          |
+| PyPI, README.md                  | ✅ Ok                 | ✅ Ok         | ✅ Ok           | ✅ Ok            | ✅ Ok          |
+| VS Code, .ipynb                  | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| VS Code, .md                     | ❌ Fail               | ✅ Ok         | ✅ OK           | ✅ Ok            | ✅ Ok          |
+| Wikipedia, `<math>`              | ✅ Ok                 | ❌ Fail       | ✅ Ok           | ✅ Ok            | ❌ Fail        |
+| @webc.site/math-marked           | ✅ Ok                 | ❌ Fail       | ❌ Fail         | ✅ Ok            | ✅ Ok          |
 
 
 ## Unicode
@@ -49,22 +50,26 @@ Unicode 5.1 (2008) defines three symbols for this purpose:
 `\N{COMBINING MACRON RIGHT HALF}` (after the first letter),
 `\N{COMBINING CONJOINING MACRON}` (after the middle letters),
 and `\N{COMBINING MACRON LEFT HALF}` (after the last letter).
+See [L2/07-085R](https://www.unicode.org/L2/L2007/07085r-n3222r-coptic-adds.pdf).
 
 Compatibility table:
 
-| Enviroment         | `\N{COMBINING OVERLINE}` | `\N{COMBINING CONJOINING MACRON}` |
-| ------------------ | ------------------------ | --------------------------------- |
-| Browser, HarmonyOS | ⚠️ Unevenly              | ☑️ Even, but not continuous       |
-| Chrome, macOS      | ⚠️ Unevenly              | ❌ Fail                            |
-| Firefox            | ⚠️ Unevenly              | ✅ Ok                              |
-| gnome-terminal     | ⚠️ Unevenly              | ✅ Ok                              |
-| Obsidian, .md      | ⚠️ Low                   | ❌ Fail                            |
-| Safary             | ⚠️ Unevenly              | ☑️ A bit uneven                   |
-| Terminal, macOS    | ⚠️ Unevenly              | ❌ Fail                            |
-| VS Code, macOS     | ⚠️ Unevenly              | ☑️ A bit uneven                   |
-| xterm              | ✅ Ok                     | ❌ Fail                            |
-| Yandex, HarmonyOS  | ⚠️ Unevenly              | ☑️ Even, but not continuous       |
-| Yandex, macOS      | ⚠️ Unevenly              | ❌ Fail                            |
+| Enviroment                       | `\N{COMBINING OVERLINE}`    | `\N{COMBINING CONJOINING MACRON}` |
+| -------------------------------- | --------------------------- | --------------------------------- |
+| Browser, HarmonyOS               | ⚠️ Unevenly                 | ☑️ Even, but not continuous       |
+| Chrome, macOS                    | ⚠️ Unevenly                 | ❌ Fail                            |
+| Firefox, HarmonyOS               | ☑️ Even, but not continuous | ☑️ Even, but not continuous       |
+| Firefox, macOS                   | ⚠️ Unevenly                 | ✅ Ok                              |
+| GitHub, HarmonyOS                | ☑️ Even, but not continuous | ☑️ Even, but not continuous       |
+| gnome-terminal                   | ⚠️ Unevenly                 | ✅ Ok                              |
+| Obsidian, .md                    | ⚠️ Low                      | ❌ Fail                            |
+| pandoc, lualatex,<br/>Noto Sans  | ☑️ A bit uneven             | ☑️ Even, but not continuous       |
+| Safary                           | ⚠️ Unevenly                 | ☑️ A bit uneven                   |
+| Terminal, macOS                  | ⚠️ Unevenly                 | ❌ Fail                            |
+| VS Code, macOS                   | ⚠️ Unevenly                 | ☑️ A bit uneven                   |
+| xterm                            | ✅ Ok                        | ❌ Fail                            |
+| Yandex, HarmonyOS                | ⚠️ Unevenly                 | ☑️ Even, but not continuous       |
+| Yandex, macOS                    | ⚠️ Unevenly                 | ❌ Fail                            |
 
 
 # Prepare example generator
@@ -265,40 +270,42 @@ latex_end
 
 
 ```python
-def combining_overline(u):
-    if u[:1] == low_keraia:
-        return u[0] + combining_overline(u[1:])
-    return greek_numeral._encoder.combining_overline(u)
+from greek_numeral._encoder import (
+    combining_overline,
+    conjoining_macron,
+    hybrid_conjoining_macron,
+)
 
-
-for i in "conjoining_overline", "bc", "a", "":
-    print(combining_overline(i))
-
-
-def conjoining_macron(u):
-    if u[:1] == low_keraia:
-        return u[0] + conjoining_macron(u[1:])
-    return greek_numeral._encoder.conjoining_macron(u)
-
-
-for i in "conjoining_macron", "bc", "a", "":
-    print(conjoining_macron(i))
+f_tuple = (combining_overline, conjoining_macron, hybrid_conjoining_macron)
+for f in f_tuple:
+    for i in f.__name__, "bc", "a", "":
+        print(f(i))
 
 
 def chk_unicode(overline):
-    return high + myriad + overline(low)
+    return high + myriad + overline(low, prefix=low_keraia)
 
 
 unicode_start = len(_ih)
-unicode_start
+(
+    [
+        [f(i.replace("_", low_keraia)) for i in (f.__name__, "bc", "a", "")]
+        for f in f_tuple
+    ],
+    unicode_start,
+)
 ```
 
-    c̅o̅n̅j̅o̅i̅n̅i̅n̅g̅_̅o̅v̅e̅r̅l̅i̅n̅e̅
+    c̅o̅m̅b̅i̅n̅i̅n̅g̅_̅o̅v̅e̅r̅l̅i̅n̅e̅
     b̅c̅
     a̅
 
-    c︥o︦n︦j︦o︦i︦n︦i︦n︦g︦_︦m︦a︦c︦r︦o︦n︤
-    b︥c︤
+    c︦o︦n︦j︦o︦i︦n︦i︦n︦g︦_︦m︦a︦c︦r︦o︦n︦
+    b︦c︦
+    ā
+
+    h︤y︦b︦r︦i︦d︦_︦c︦o︦n︦j︦o︦i︦n︦i︦n︦g︦_︦m︦a︦c︦r︦o︦n︥
+    b︤c︥
     ā
 
 
@@ -306,7 +313,10 @@ unicode_start
 
 
 
-    12
+    ([['c̅o̅m̅b̅i̅n̅i̅n̅g̅͵̅o̅v̅e̅r̅l̅i̅n̅e̅', 'b̅c̅', 'a̅', ''],
+      ['c︦o︦n︦j︦o︦i︦n︦i︦n︦g︦͵︦m︦a︦c︦r︦o︦n︦', 'b︦c︦', 'ā', ''],
+      ['h︤y︦b︦r︦i︦d︦͵︦c︦o︦n︦j︦o︦i︦n︦i︦n︦g︦͵︦m︦a︦c︦r︦o︦n︥', 'b︤c︥', 'ā', '']],
+     12)
 
 
 
@@ -320,7 +330,7 @@ greek_numeral.Encoder("unicode", "simple", modern=False).cvt(123996)
 
 
 
-    '͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤'
+    '͵ρ︦͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︦'
 
 
 
@@ -336,7 +346,7 @@ greek_numeral.Encoder(
 
 
 
-    '͵αͳϙϝΜ͵α︥ͳ︦ϙ︦ϝ︤'
+    '͵αͳϙϝΜ͵α︦ͳ︦ϙ︦ϝ︦'
 
 
 
@@ -344,7 +354,7 @@ greek_numeral.Encoder(
 
 
 ```python
-combining_overline(simple)
+combining_overline(simple, low_keraia)
 ```
 
 
@@ -370,13 +380,13 @@ chk_unicode(combining_overline)
 
 
 ```python
-conjoining_macron(simple)
+conjoining_macron(simple, low_keraia)
 ```
 
 
 
 
-    '͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤'
+    '͵ρ︦͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︦'
 
 
 
@@ -388,7 +398,33 @@ chk_unicode(conjoining_macron)
 
 
 
-    '͵ͳ͵ϙ͵ϝϡϟθΜ͵α︥ͳ︦ϙ︦ϝ︤'
+    '͵ͳ͵ϙ͵ϝϡϟθΜ͵α︦ͳ︦ϙ︦ϝ︦'
+
+
+
+## Check `\N{COMBINING MACRON LEFT HALF}`...
+
+
+```python
+hybrid_conjoining_macron(simple, low_keraia)
+```
+
+
+
+
+    '͵ρ︤͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︥'
+
+
+
+
+```python
+chk_unicode(hybrid_conjoining_macron)
+```
+
+
+
+
+    '͵ͳ͵ϙ͵ϝϡϟθΜ͵α︤ͳ︦ϙ︦ϝ︥'
 
 
 
@@ -401,7 +437,7 @@ unicode_end
 
 
 
-    18
+    20
 
 
 
@@ -451,7 +487,7 @@ print("End of Wikipedia.")
     <math>\overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{Μ}}\overline{\text{͵αͳϙϝ}}</math>
     <syntaxhighlight lang="python">greek_numeral.Encoder("unicode", "simple", modern=False).cvt(123996)</syntaxhighlight>
 
-    ͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤
+    ͵ρ︦͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︦
 
     <syntaxhighlight lang="python">greek_numeral.Encoder(
         "unicode",
@@ -459,9 +495,9 @@ print("End of Wikipedia.")
         use="\N{GREEK SMALL LETTER DIGAMMA}ϙ\N{GREEK SMALL LETTER ARCHAIC SAMPI}",
     ).cvt(19961996)</syntaxhighlight>
 
-    ͵αͳϙϝΜ͵α︥ͳ︦ϙ︦ϝ︤
+    ͵αͳϙϝΜ͵α︦ͳ︦ϙ︦ϝ︦
 
-    <syntaxhighlight lang="python">combining_overline(simple)</syntaxhighlight>
+    <syntaxhighlight lang="python">combining_overline(simple, low_keraia)</syntaxhighlight>
 
     ͵ρ̅͵̅κ̅͵̅γ̅ϡ̅ϟ̅ϛ̅
 
@@ -469,13 +505,21 @@ print("End of Wikipedia.")
 
     ͵ͳ͵ϙ͵ϝϡϟθΜ͵α̅ͳ̅ϙ̅ϝ̅
 
-    <syntaxhighlight lang="python">conjoining_macron(simple)</syntaxhighlight>
+    <syntaxhighlight lang="python">conjoining_macron(simple, low_keraia)</syntaxhighlight>
 
-    ͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤
+    ͵ρ︦͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︦
 
     <syntaxhighlight lang="python">chk_unicode(conjoining_macron)</syntaxhighlight>
 
-    ͵ͳ͵ϙ͵ϝϡϟθΜ͵α︥ͳ︦ϙ︦ϝ︤
+    ͵ͳ͵ϙ͵ϝϡϟθΜ͵α︦ͳ︦ϙ︦ϝ︦
+
+    <syntaxhighlight lang="python">hybrid_conjoining_macron(simple, low_keraia)</syntaxhighlight>
+
+    ͵ρ︤͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︥
+
+    <syntaxhighlight lang="python">chk_unicode(hybrid_conjoining_macron)</syntaxhighlight>
+
+    ͵ͳ͵ϙ͵ϝϡϟθΜ͵α︤ͳ︦ϙ︦ϝ︥
 
     End of Wikipedia.
 
@@ -548,7 +592,7 @@ with open(preview_md, encoding="utf-8") as fi:
     greek_numeral.Encoder("unicode", "simple", modern=False).cvt(123996)
     ```
 
-    ͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤
+    ͵ρ︦͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︦
 
     ```python
     greek_numeral.Encoder(
@@ -558,10 +602,10 @@ with open(preview_md, encoding="utf-8") as fi:
     ).cvt(19961996)
     ```
 
-    ͵αͳϙϝΜ͵α︥ͳ︦ϙ︦ϝ︤
+    ͵αͳϙϝΜ͵α︦ͳ︦ϙ︦ϝ︦
 
     ```python
-    combining_overline(simple)
+    combining_overline(simple, low_keraia)
     ```
 
     ͵ρ̅͵̅κ̅͵̅γ̅ϡ̅ϟ̅ϛ̅
@@ -573,15 +617,109 @@ with open(preview_md, encoding="utf-8") as fi:
     ͵ͳ͵ϙ͵ϝϡϟθΜ͵α̅ͳ̅ϙ̅ϝ̅
 
     ```python
-    conjoining_macron(simple)
+    conjoining_macron(simple, low_keraia)
     ```
 
-    ͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤
+    ͵ρ︦͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︦
 
     ```python
     chk_unicode(conjoining_macron)
     ```
 
-    ͵ͳ͵ϙ͵ϝϡϟθΜ͵α︥ͳ︦ϙ︦ϝ︤
+    ͵ͳ͵ϙ͵ϝϡϟθΜ͵α︦ͳ︦ϙ︦ϝ︦
+
+    ```python
+    hybrid_conjoining_macron(simple, low_keraia)
+    ```
+
+    ͵ρ︤͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︥
+
+    ```python
+    chk_unicode(hybrid_conjoining_macron)
+    ```
+
+    ͵ͳ͵ϙ͵ϝϡϟθΜ͵α︤ͳ︦ϙ︦ϝ︥
 
     End of markdown.
+
+
+
+# Matplotlib output
+
+
+```python
+import matplotlib.pyplot as plt
+from matplotlib.mathtext import MathTextParser
+
+parser = MathTextParser("agg")
+figs = []
+axs = []
+for n in range(latex_start, latex_end):
+    figs.append(plt.figure(figsize=(1, 1)))
+    axs.append(figs[-1].add_axes([0, 0, 1, 1], frameon=False, aspect="equal"))
+    axs[-1].axis("off")  # Скрываем оси
+    axs[-1].set_title(f"Cell [{n}]")
+    try:
+        parser.parse("$" + _oh[n].data + "$", dpi=100, prop=None)
+        figs[-1].text(
+            0.5,
+            0.3,
+            "$" + _oh[n].data + "$",
+            ha="center",
+            va="center",
+            fontsize=24,
+        )
+        figs[-1].canvas.draw()  # plt.show()
+    except ValueError as err:
+        print(f"Not supported: {err.args[0]}")
+```
+
+    Not supported:
+    \overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{M}}\overline{\mathstrut\text{͵αͳϙϝ}}
+                                                    ^
+    ParseSyntaxException: Unknown symbol: \mathstrut, found '\'  (at char 48), (line:1, col:49)
+    Not supported:
+    \overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{M}}\overline{\vphantom{(}\text{͵αͳϙϝ}}
+                                                    ^
+    ParseSyntaxException: Unknown symbol: \vphantom, found '\'  (at char 48), (line:1, col:49)
+
+
+
+
+![png](output_43_1.png)
+
+
+
+
+
+![png](output_43_2.png)
+
+
+
+
+
+![png](output_43_3.png)
+
+
+
+
+
+![png](output_43_4.png)
+
+
+
+
+
+![png](output_43_5.png)
+
+
+
+
+
+![png](output_43_6.png)
+
+
+
+
+
+![png](output_43_7.png)

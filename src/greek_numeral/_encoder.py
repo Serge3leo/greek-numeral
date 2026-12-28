@@ -25,7 +25,7 @@ class GreekEncoder:
     modern: bool, optional
         Modern, for last digit of number up to ϡ (900), a _keraia_ (κεραία) is
         placed to the upper right; for other cases, a _lower keraia_ is placed
-        to the left (default for "unicode");
+        to the left (default for "unicode")[1][2];
 
         Otherwise, mark by a horizontal bar above the numeral, as found in
         manuscripts or their printed editions (default for "latex" or
@@ -40,7 +40,7 @@ class GreekEncoder:
 
     Examples
     --------
-    Heiberg in Almagest use "εϟ" for digits 5 and 90 (default):
+    Heiberg in Almagest use "εϟ" for digits 5 and 90 (default[3]):
     >>> GreekEncoder("unicode", implicit=True).cvt(195)
     'ρϟε'
 
@@ -284,6 +284,7 @@ class GreekEncoder:
         >>> zdphnt.cvt(10**63)
         ',α.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊.𐆊'
         """
+        number = int(number)
         if _implicit is None:
             _implicit = self.implicit
         if self.notation == GreekNotation.SIMPLE or number < 10_000:
@@ -363,22 +364,45 @@ class GreekEncoder:
     )
 
     def unicode_overline(self, u: str) -> str:
-        if u[:1] == self.low_keraia:
-            return u[0] + self.unicode_overline(u[1:])
-        return conjoining_macron(u)
+        return conjoining_macron(u, prefix=self.low_keraia)
 
 
-def combining_overline(u: str) -> str:
+def combining_overline(u: str, prefix="") -> str:
+    r"""Unicode overline by \N{COMBINING OVERLINE}"""
+    if prefix and u.startswith(prefix):
+        return prefix + combining_overline(u[len(prefix) :])
     return "".join(c + "\N{COMBINING OVERLINE}" for c in u)
 
 
-def conjoining_macron(u: str) -> str:
+def conjoining_macron(u: str, prefix="") -> str:
+    r"""Unicode overline by \N{COMBINING CONJOINING MACRON} provides a
+    straight, continuous line as described Unicode 5.1 (2008, see L2/07-085R).
+    """
+    if prefix and u.startswith(prefix):
+        return prefix + conjoining_macron(u[len(prefix) :])
+    return (
+        "".join(c + "\N{COMBINING CONJOINING MACRON}" for c in u)
+        if len(u) != 1
+        else u + "\N{COMBINING MACRON}"
+    )
+
+
+def hybrid_conjoining_macron(u: str, prefix="") -> str:
+    r"""Unicode overline by \N{COMBINING MACRON LEFT HALF}, \N{COMBINING
+    CONJOINING MACRON} and \N{COMBINING MACRON RIGHT HALF} provides a straight,
+    continuous line as described Unicode 5.1 (2008, see L2/07-085R).
+
+    Warning: This option is more consistent with Greek numerals, but in some
+    fonts the interpretation of left/right is different.
+    """
+    if prefix and u.startswith(prefix):
+        return prefix + hybrid_conjoining_macron(u[len(prefix) :])
     if len(u) > 1:
         return (
             u[0]
-            + "\N{COMBINING MACRON RIGHT HALF}"
-            + "\N{COMBINING CONJOINING MACRON}".join(u[1:])
             + "\N{COMBINING MACRON LEFT HALF}"
+            + "\N{COMBINING CONJOINING MACRON}".join(u[1:])
+            + "\N{COMBINING MACRON RIGHT HALF}"
         )
     return u + "\N{COMBINING MACRON}" if u else u
 
