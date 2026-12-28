@@ -132,7 +132,7 @@ class GreekEncoder:
             ("σ", "\N{GREEK SMALL LETTER FINAL SIGMA}"),
             ("τ",),
             ("\N{GREEK SMALL LETTER UPSILON}",),
-            ("φ",),
+            ("\N{GREEK SMALL LETTER PHI}", "\N{GREEK PHI SYMBOL}"),
             ("χ",),
             ("ψ",),
             ("ω",),
