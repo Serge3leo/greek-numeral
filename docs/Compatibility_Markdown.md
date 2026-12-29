@@ -46,7 +46,7 @@ $$\overset{\text{͵ͳ͵ϙ͵ϝϡϟθ}}{\mathrm{Μ}}\overline{\text{͵αͳϙϝ}}$$
 greek_numeral.Encoder("unicode", "simple", modern=False).cvt(123996)
 ```
 
-͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤
+͵ρ︦͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︦
 
 ```python
 greek_numeral.Encoder(
@@ -56,10 +56,10 @@ greek_numeral.Encoder(
 ).cvt(19961996)
 ```
 
-͵αͳϙϝΜ͵α︥ͳ︦ϙ︦ϝ︤
+͵αͳϙϝΜ͵α︦ͳ︦ϙ︦ϝ︦
 
 ```python
-combining_overline(simple)
+combining_overline(simple, low_keraia)
 ```
 
 ͵ρ̅͵̅κ̅͵̅γ̅ϡ̅ϟ̅ϛ̅
@@ -71,15 +71,27 @@ chk_unicode(combining_overline)
 ͵ͳ͵ϙ͵ϝϡϟθΜ͵α̅ͳ̅ϙ̅ϝ̅
 
 ```python
-conjoining_macron(simple)
+conjoining_macron(simple, low_keraia)
 ```
 
-͵ρ︥͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︤
+͵ρ︦͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︦
 
 ```python
 chk_unicode(conjoining_macron)
 ```
 
-͵ͳ͵ϙ͵ϝϡϟθΜ͵α︥ͳ︦ϙ︦ϝ︤
+͵ͳ͵ϙ͵ϝϡϟθΜ͵α︦ͳ︦ϙ︦ϝ︦
+
+```python
+hybrid_conjoining_macron(simple, low_keraia)
+```
+
+͵ρ︤͵︦κ︦͵︦γ︦ϡ︦ϟ︦ϛ︥
+
+```python
+chk_unicode(hybrid_conjoining_macron)
+```
+
+͵ͳ͵ϙ͵ϝϡϟθΜ͵α︤ͳ︦ϙ︦ϝ︥
 
 End of markdown.

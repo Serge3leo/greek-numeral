@@ -1,6 +1,6 @@
 [project]
 name = "greek-numeral"
-version = "0.4.4"
+version = "0.5.0"
 description = "Converting standard Arabic numerals to Greek numerals (or vice versa)"
 readme = "README.md"
 authors = [
@@ -52,6 +52,8 @@ dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "yamllint>=1.38.0",
 ]
 
 [tool.coverage.report]

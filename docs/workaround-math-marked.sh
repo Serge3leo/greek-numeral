@@ -8,10 +8,15 @@
 
 set -e
 
-b=`basename "$1"`
+script_dir=`dirname "$0"`
+arg_dir=`dirname "$1"`
+arg_fn=`basename "$1" .md`
 
 ( printf "<html><head><meta http-equiv='Content-Type' content='text/html; charset=utf-8'/><title>$*</title></head><body>\n" ; \
-  sed '/\$\$.*mathstrut.*\$\$/s//`Skip as workaround: &`/' "$@" \
-    | sed '/\$\$.*vphantom.*\$\$/s//`Skip as workaround: &`/'  \
-    | node math-marked.mjs ; \
-  printf "\n</body></html>\n" ) > "preview-${b}.html"
+  sed '
+    /\$\$*.*mathstrut.*\$*\$/s//`Skip as workaround: &`/
+    /\$\$*.*vphantom.*\$*\$/s//`Skip as workaround: &`/
+    s/\\displaystyle//g
+    ' "$@" \
+    | node "${script_dir}/math-marked.mjs" ; \
+  printf "\n</body></html>\n" ) > "${arg_dir}/preview-${arg_fn}.html"

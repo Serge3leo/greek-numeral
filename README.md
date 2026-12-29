@@ -48,8 +48,9 @@ $ greek-numeral -d "μβ"
 Issues or PRs are accepted and welcome.
 
 # Disclaimer
-Sorry for my best English.  Alas, this file is actually a yandex translation of
-[README.ru.md](README.ru.md) with minimal editorial changes.
+Sorry for my best English.  Alas, this file is actually
+a yandex translation of [README.ru.md](README.ru.md) with
+minimal editorial changes.
 
 # License
 [BSD-2-Clause © 2026 Сергей Леонтьев (leo@sai.msu.ru).](LICENSE)
