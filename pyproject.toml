@@ -1,6 +1,6 @@
 [project]
 name = "greek-numeral"
-version = "0.5.0"
+dynamic = ["version"]
 description = "Converting standard Arabic numerals to Greek numerals (or vice versa)"
 readme = "README.md"
 authors = [
@@ -40,8 +40,8 @@ homepage = "https://github.com/Serge3leo/greek-numeral"
 documentation = "https://nbviewer.org/github/Serge3leo/greek-numeral/blob/main/docs/Greek_numeral.ipynb"
 
 [build-system]
-requires = ["uv_build>=0.13.15,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
@@ -85,9 +85,11 @@ testpaths = [
 [tool.ruff.lint]
 ignore = ["UP009"]
 
-[tool.uv.build-backend]
-namespace   = true
-source-include = ["LICENSE", "README.*.md", "tests/**"]
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/greek_numeral"]
 
 [[tool.uv.index]]
 name = "testpypi"

@@ -22,6 +22,8 @@
                <цифра-1> | <цифра-10> | <цифра-100>}
 """
 
+from importlib.metadata import PackageNotFoundError, version
+
 from ._common import GreekFormat, GreekNotation
 from ._decoder import GreekDecoder, GreekParseError
 from ._encoder import GreekEncoder, GreekValueError
@@ -34,9 +36,15 @@ __all__ = [
     "GreekParseError",
     "GreekValueError",
 ]
-__date__ = "23 December 2026 05:01"
-# TODO: __version__ = "$Revision: 0 $"
-__author__ = "Serguei E. Leontiev (leo@sai.msu.ru)"
+# __date__ = "23 December 2026 05:01"
+# __author__ = "Serguei E. Leontiev (leo@sai.msu.ru)"
+try:
+    __version__ = version("greek-numeral")
+    # FIXME: это ж версия не конкретно этого модуля, а того, который установлен
+    # в пакете.
+except PackageNotFoundError:
+    __version__ = "0.0.0-greek-numeral-dev"
+
 
 Encoder = GreekEncoder
 Decoder = GreekDecoder
