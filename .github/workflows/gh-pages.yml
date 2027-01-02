@@ -32,16 +32,11 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install nbconvert jupyter matplotlib
-          # pip install -r requirements.txt   # если ноутбукам нужны библиотеки
+          pip install -r requirements.txt
 
       - name: Convert notebooks to HTML
         run: |
-          mkdir -p public
-          jupyter nbconvert --execute --to html docs/*.ipynb --output-dir public
-
-      - name: Generate index with table of contents
-        run: python docs/make_index.py
+          sh docs/public_nbconvert.sh
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
