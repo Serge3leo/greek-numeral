@@ -3,45 +3,62 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # SPDX-FileCopyrightText: 2026 Serguei E. Leontiev (leo@sai.msu.ru)
 
-name: CI tests
+name: Publish notebooks to GitHub Pages
 
 on:  # yamllint disable-line rule:truthy
   push:
     branches: [main]
-  pull_request:
-    branches: ['*']
+  workflow_dispatch:   # возможность запустить вручную со вкладки Actions
 
-env:
-  PYTHONIOENCODING: "utf-8"  # FIXME: set only for Windows
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
-    strategy:
-      fail-fast: true
-      matrix:
-        os: ["ubuntu-latest", "windows-latest"]  # , "macos-latest"]
-        python-version: ["3.11", "3.15"]  # , "3.12", "3.13", "3.14"]
-
-    name: ${{ matrix.os }} py${{ matrix.python-version }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - name: Setup `uv` with caches(?) by default
-        uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: '3.15'
+          cache: 'pip'
 
-      - name: Lint with ruff & yamllint
+      - name: Install dependencies
         run: |
-          uv add --dev ruff yamllint
-          uv run --group dev yamllint .github .pre-commit-config.yaml
-          uv run --group dev ruff check .
-          uv run --group dev ruff format --check .
+          pip install nbconvert jupyter matplotlib
+          # pip install -r requirements.txt   # если ноутбукам нужны библиотеки
 
-      - name: Install the project
-        run: uv sync --locked --all-extras --dev
+      - name: Convert notebooks to HTML
+        run: |
+          mkdir -p public
+          jupyter nbconvert --execute --to html docs/*.ipynb --output-dir public
 
-      - name: Run tests
-        run: uv run pytest
+      - name: Generate index with table of contents
+        run: python docs/make_index.py
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 ...
