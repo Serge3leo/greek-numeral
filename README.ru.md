@@ -12,10 +12,13 @@
 ## Прямое преобразование
 ```
 >>> import greek_numeral
+
 >>> print(greek_numeral.Encoder().cvt(191711))
 \overset{\text{ιθ}}{\mathrm{M}}\overline{\text{͵αψια}^{{}^{{}^{}}}}
+
 >>> print(greek_numeral.Encoder("mathml").cvt(191711))
 <math><mover><mn>&#924;</mn><mn><mn>ιθ</mn></mn><!--Μ--></mover><mover accent='false'><mn>͵αψια</mn><mo>&macr;</mo></mover></math>
+
 >>> print(greek_numeral.Encoder("unicode").cvt(191711))
 ιθΜ͵αψιαʹ
 
