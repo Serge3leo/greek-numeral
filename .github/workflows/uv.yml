@@ -9,7 +9,7 @@ on:  # yamllint disable-line rule:truthy
   push:
     branches: [main]
   pull_request:
-    branches: ['*']
+    branches: ['**']
 
 env:
   PYTHONIOENCODING: "utf-8"  # FIXME: set only for Windows
