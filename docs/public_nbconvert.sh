@@ -11,5 +11,5 @@ PUBLIC_DIR=${PUBLIC_DIR:-${script_dir}/../public}
 
 mkdir -p "$PUBLIC_DIR"
 jupyter nbconvert --execute --to html --output-dir "$PUBLIC_DIR" $IPYNBS
-sed -i '' 's/\(href="Greek_numeral[^>]*[.]\)ipynb">/\1html">/g' "$PUBLIC_DIR"/*.html
+sed -i.bak 's/\(href="Greek_numeral[^>]*[.]\)ipynb">/\1html">/g' "$PUBLIC_DIR"/*.html
 python "$script_dir"/public_make_index.py "$PUBLIC_DIR"
