@@ -37,7 +37,7 @@ greek-numeral = "greek_numeral.cli:main"
 
 [project.urls]
 homepage = "https://github.com/Serge3leo/greek-numeral"
-documentation = "https://nbviewer.org/github/Serge3leo/greek-numeral/blob/main/docs/Greek_numeral.ipynb"
+documentation = "https://serge3leo.github.io/greek-numeral/public/Greek_numeral.html"
 
 [build-system]
 requires = ["hatchling", "uv-dynamic-versioning"]
